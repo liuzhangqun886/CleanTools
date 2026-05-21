@@ -1,0 +1,21 @@
+{
+  "id": "com.cleantools.builtin.duplicatefinder",
+  "name": "重复文件查找",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "扫描常用目录，找出内容完全相同的重复文件，释放磁盘空间",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.DuplicateFinder.dll",
+    "entryClass": "CleanTools.Plugins.DuplicateFinder.DuplicateFinderPlugin"
+  },
+  "category": "文件管理",
+  "tags": ["重复文件", "磁盘清理", "文件查找"],
+  "icon": "FileDuplicate",
+  "permissions": ["filesystem.read", "filesystem.delete"]
+}

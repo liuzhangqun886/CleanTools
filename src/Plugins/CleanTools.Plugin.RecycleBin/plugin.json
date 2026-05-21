@@ -1,0 +1,39 @@
+{
+  "id": "com.cleantools.builtin.recyclebin",
+  "name": "回收站",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "清空 Windows 回收站，释放磁盘空间",
+  "website": "https://github.com/cleantools/cleantools",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.RecycleBin.dll",
+    "entryClass": "CleanTools.Plugins.RecycleBin.RecycleBinPlugin"
+  },
+  "dependencies": [],
+  "permissions": {
+    "fileSystem": {
+      "read": true,
+      "write": false,
+      "delete": true,
+      "paths": [
+        "$RECYCLE.BIN"
+      ]
+    },
+    "registry": {
+      "read": false,
+      "write": false
+    },
+    "network": {
+      "access": false
+    }
+  },
+  "category": "系统清理",
+  "tags": ["回收站", "系统清理", "磁盘空间"],
+  "icon": "DeleteEmpty"
+}

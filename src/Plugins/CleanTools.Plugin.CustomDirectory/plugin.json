@@ -1,0 +1,20 @@
+{
+  "id": "com.cleantools.builtin.customdirectory",
+  "name": "自定义扫描",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "扫描用户指定的自定义目录",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.CustomDirectory.dll",
+    "entryClass": "CleanTools.Plugins.CustomDirectory.CustomDirectoryPlugin"
+  },
+  "category": "自定义",
+  "tags": ["自定义", "目录扫描"],
+  "icon": "FolderSearch"
+}

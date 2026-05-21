@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- 亮色主题色彩定义 -->
+    
+    <!-- 主要背景色 -->
+    <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#F5F7FA"/>
+    
+    <!-- 卡片背景色 -->
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF"/>
+    
+    <!-- 选中背景色 -->
+    <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="#E3F2FD"/>
+    
+    <!-- 悬停背景色 -->
+    <SolidColorBrush x:Key="HoverBackgroundBrush" Color="#F5F5F5"/>
+    
+    <!-- 主色调 -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#2196F3"/>
+    <Color x:Key="PrimaryColor">#2196F3</Color>
+    
+    <!-- 成功色 -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#4CAF50"/>
+    <Color x:Key="SuccessColor">#4CAF50</Color>
+    
+    <!-- 警告色 -->
+    <SolidColorBrush x:Key="WarningBrush" Color="#FF9800"/>
+    <Color x:Key="WarningColor">#FF9800</Color>
+    
+    <!-- 错误色 -->
+    <SolidColorBrush x:Key="ErrorBrush" Color="#F44336"/>
+    <Color x:Key="ErrorColor">#F44336</Color>
+    
+    <!-- 文字颜色 -->
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#212121"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#757575"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#BDBDBD"/>
+    
+    <!-- 边框颜色 -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#E8E8E8"/>
+    
+    <!-- 标题栏颜色 -->
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TitleBarHoverBrush" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="TitleBarCloseHoverBrush" Color="#E81123"/>
+    
+    <!-- 侧边栏颜色 -->
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SidebarItemHoverBrush" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SidebarItemSelectedBrush" Color="#E3F2FD"/>
+    
+    <!-- 插件状态颜色 -->
+    <SolidColorBrush x:Key="PluginEnabledBrush" Color="#4CAF50"/>
+    <SolidColorBrush x:Key="PluginDisabledBrush" Color="#E0E0E0"/>
+    
+    <!-- 扫描页面颜色 -->
+    <SolidColorBrush x:Key="CategoryCardBackgroundBrush" Color="#FEFEFE"/>
+    <SolidColorBrush x:Key="CategoryHeaderBackgroundBrush" Color="#EBEDEF"/>
+    <SolidColorBrush x:Key="ModuleSelectedBackgroundBrush" Color="#E3F2FD"/>
+    <SolidColorBrush x:Key="ModuleSelectedTextBrush" Color="#1976D2"/>
+    
+    <!-- 别名资源（用于简化引用） -->
+    <SolidColorBrush x:Key="TitleBarBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SidebarBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="HoverBackground" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SelectedBackground" Color="#E3F2FD"/>
+    <Color x:Key="PrimaryTextColor">#212121</Color>
+    
+</ResourceDictionary>

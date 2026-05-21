@@ -1,0 +1,263 @@
+{
+  "id": "com.cleantools.builtin.roguesoftware",
+  "name": "流氓软件清理",
+  "version": "2.0.0",
+  "author": "CleanTools Team",
+  "description": "多维度检测和清理流氓软件：进程、服务、计划任务、启动项、驱动",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.RogueSoftware.dll",
+    "entryClass": "CleanTools.Plugins.RogueSoftware.RogueSoftwarePlugin"
+  },
+  "category": "安全清理",
+  "tags": ["流氓软件", "弹窗广告", "捆绑软件", "安全", "进程", "服务", "计划任务"],
+  "icon": "ShieldAlert",
+  "cleanItems": [
+    {
+      "id": "rogue_processes",
+      "name": "可疑进程",
+      "description": "检测运行中的流氓软件进程",
+      "icon": "ApplicationCog",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "high",
+      "subItems": [
+        {
+          "id": "running_rogue",
+          "name": "流氓进程",
+          "description": "正在运行的已知流氓软件进程",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "unsigned_processes",
+          "name": "无签名进程",
+          "description": "无数字签名的可疑进程",
+          "enabled": true,
+          "riskLevel": "medium"
+        }
+      ]
+    },
+    {
+      "id": "rogue_services",
+      "name": "可疑服务",
+      "description": "检测流氓软件注册的系统服务",
+      "icon": "Cog",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "high",
+      "subItems": [
+        {
+          "id": "running_services",
+          "name": "运行中的服务",
+          "description": "正在运行的可疑服务",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "stopped_services",
+          "name": "已停止的服务",
+          "description": "已停止但仍存在的可疑服务",
+          "enabled": true,
+          "riskLevel": "medium"
+        }
+      ]
+    },
+    {
+      "id": "scheduled_tasks",
+      "name": "可疑计划任务",
+      "description": "检测流氓软件创建的定时任务",
+      "icon": "ClockAlert",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "high",
+      "subItems": [
+        {
+          "id": "rogue_tasks",
+          "name": "流氓任务",
+          "description": "已知流氓软件的计划任务",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "suspicious_tasks",
+          "name": "可疑任务",
+          "description": "路径或签名可疑的计划任务",
+          "enabled": true,
+          "riskLevel": "medium"
+        }
+      ]
+    },
+    {
+      "id": "startup_items",
+      "name": "可疑启动项",
+      "description": "检测注册表和启动文件夹中的可疑启动项",
+      "icon": "Play",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "high",
+      "subItems": [
+        {
+          "id": "registry_run",
+          "name": "注册表 Run 键",
+          "description": "HKCU/HKLM Run 和 RunOnce 中的可疑项",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "startup_folder",
+          "name": "启动文件夹",
+          "description": "用户和公共启动文件夹中的可疑程序",
+          "enabled": true,
+          "riskLevel": "medium"
+        },
+        {
+          "id": "winlogon",
+          "name": "Winlogon 启动项",
+          "description": "Winlogon Shell/Userinit 中的可疑项",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "bho",
+          "name": "浏览器辅助对象",
+          "description": "Browser Helper Objects (BHO) 中的可疑项",
+          "enabled": true,
+          "riskLevel": "medium"
+        },
+        {
+          "id": "appinit_dlls",
+          "name": "AppInit DLLs",
+          "description": "AppInit_DLLs 注册表项中的可疑 DLL",
+          "enabled": true,
+          "riskLevel": "high"
+        }
+      ]
+    },
+    {
+      "id": "rogue_drivers",
+      "name": "可疑驱动",
+      "description": "检测流氓软件的内核驱动程序",
+      "icon": "ChipScan",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "critical",
+      "warning": "驱动检测需要谨慎，误删可能导致系统问题",
+      "subItems": [
+        {
+          "id": "unsigned_drivers",
+          "name": "无签名驱动",
+          "description": "未经签名的内核驱动程序",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "blacklisted_drivers",
+          "name": "黑名单驱动",
+          "description": "签名在黑名单中的驱动程序",
+          "enabled": true,
+          "riskLevel": "critical"
+        }
+      ]
+    },
+    {
+      "id": "installed_programs",
+      "name": "可疑已安装程序",
+      "description": "检测已安装的流氓软件",
+      "icon": "PackageVariantClosed",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "high",
+      "subItems": [
+        {
+          "id": "known_rogue",
+          "name": "已知流氓软件",
+          "description": "目录特征和签名均匹配的已知流氓软件",
+          "enabled": true,
+          "riskLevel": "high"
+        },
+        {
+          "id": "bundled_software",
+          "name": "捆绑安装软件",
+          "description": "常见的捆绑安装软件",
+          "enabled": true,
+          "riskLevel": "medium"
+        },
+        {
+          "id": "popup_ads",
+          "name": "弹窗广告软件",
+          "description": "桌面弹窗广告程序",
+          "enabled": true,
+          "riskLevel": "high"
+        }
+      ]
+    },
+    {
+      "id": "rogue_directories",
+      "name": "可疑目录",
+      "description": "检测流氓软件安装目录",
+      "icon": "FolderAlert",
+      "enabled": true,
+      "requiresDetection": true,
+      "riskLevel": "medium",
+      "subItems": [
+        {
+          "id": "program_files",
+          "name": "Program Files 目录",
+          "description": "Program Files 中的可疑目录",
+          "enabled": true,
+          "riskLevel": "medium"
+        },
+        {
+          "id": "appdata",
+          "name": "AppData 目录",
+          "description": "用户数据目录中的可疑目录",
+          "enabled": true,
+          "riskLevel": "medium"
+        },
+        {
+          "id": "programdata",
+          "name": "ProgramData 目录",
+          "description": "公共数据目录中的可疑目录",
+          "enabled": true,
+          "riskLevel": "medium"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "scanDepth": {
+      "type": "select",
+      "label": "扫描深度",
+      "default": "standard",
+      "options": [
+        { "value": "quick", "label": "快速扫描", "description": "只扫描进程和启动项" },
+        { "value": "standard", "label": "标准扫描", "description": "扫描进程、服务、启动项、已安装程序" },
+        { "value": "deep", "label": "深度扫描", "description": "完整扫描包括驱动和计划任务" }
+      ]
+    },
+    "includeUnsigned": {
+      "type": "boolean",
+      "label": "检测无签名程序",
+      "default": true,
+      "description": "将无数字签名的程序标记为可疑"
+    },
+    "autoTerminateProcess": {
+      "type": "boolean",
+      "label": "自动终止进程",
+      "default": false,
+      "description": "清理时自动终止正在运行的流氓进程"
+    },
+    "backupBeforeClean": {
+      "type": "boolean",
+      "label": "清理前备份",
+      "default": true,
+      "description": "清理注册表启动项前创建备份"
+    }
+  }
+}

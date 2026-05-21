@@ -1,0 +1,121 @@
+<Window x:Class="CleanTools.UI.Views.Dialogs.EverythingGuideDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="{Binding Title}"
+        Width="500"
+        Height="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="White">
+    
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 图标 -->
+        <materialDesign:PackIcon Grid.Row="0"
+                                Kind="{Binding Icon}"
+                                Width="80"
+                                Height="80"
+                                HorizontalAlignment="Center"
+                                Foreground="#2196F3"
+                                Margin="0,0,0,20"/>
+
+        <!-- 消息 -->
+        <TextBlock Grid.Row="1"
+                  Text="{Binding Message}"
+                  TextWrapping="Wrap"
+                  FontSize="14"
+                  TextAlignment="Center"
+                  Margin="0,0,0,20"/>
+
+        <!-- 状态消息和进度 -->
+        <StackPanel Grid.Row="2"
+                   VerticalAlignment="Center">
+            <!-- 状态消息 -->
+            <TextBlock Text="{Binding StatusMessage}"
+                      TextWrapping="Wrap"
+                      FontSize="13"
+                      Foreground="Gray"
+                      TextAlignment="Center"
+                      Margin="0,0,0,15"/>
+
+            <!-- 进度条 -->
+            <ProgressBar IsIndeterminate="True"
+                        Height="4"/>
+        </StackPanel>
+
+        <!-- 操作按钮 -->
+        <StackPanel Grid.Row="3"
+                   Orientation="Horizontal"
+                   HorizontalAlignment="Center"
+                   Margin="0,20,0,0">
+            
+            <!-- 主要操作按钮 -->
+            <Button x:Name="ActionButton"
+                   Command="{Binding ExecuteActionCommand}"
+                   Width="140"
+                   Height="40"
+                   Margin="0,0,10,0"
+                   Background="#2196F3"
+                   Foreground="White"
+                   BorderThickness="0"
+                   Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="{Binding Icon}"
+                                           Width="20"
+                                           Height="20"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,8,0"/>
+                    <TextBlock x:Name="ActionText"
+                              VerticalAlignment="Center"
+                              Text="{DynamicResource Everything.ExecuteAction}"/>
+                </StackPanel>
+            </Button>
+
+            <!-- 重新检查 -->
+            <Button Content="{DynamicResource Everything.Recheck}"
+                   Command="{Binding RecheckCommand}"
+                   Width="100"
+                   Height="40"
+                   Margin="0,0,10,0"
+                   Background="White"
+                   BorderBrush="#2196F3"
+                   BorderThickness="1"
+                   Cursor="Hand"/>
+
+            <!-- 退出 -->
+            <Button Content="{DynamicResource Everything.ExitApp}"
+                   Click="Exit_Click"
+                   Width="100"
+                   Height="40"
+                   Background="White"
+                   BorderBrush="Gray"
+                   BorderThickness="1"
+                   Cursor="Hand"/>
+        </StackPanel>
+
+        <!-- 帮助链接 -->
+        <StackPanel Grid.Row="4"
+                   Orientation="Horizontal"
+                   HorizontalAlignment="Center"
+                   Margin="0,15,0,0">
+            <materialDesign:PackIcon Kind="HelpCircle"
+                                   Width="16"
+                                   Height="16"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,5,0"/>
+            <TextBlock VerticalAlignment="Center">
+                <Hyperlink Command="{Binding OpenSetupGuideCommand}">
+                    <TextBlock Text="{DynamicResource Everything.ViewSetupGuide}"/>
+                </Hyperlink>
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CleanTools.SDK\CleanTools.SDK.csproj" />
+    <ProjectReference Include="..\CleanTools.Core\CleanTools.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- 插件系统需要捕获所有异常以保持稳定性 -->
+    <NoWarn>$(NoWarn);CA1031;CA1062;CS1998</NoWarn>
+  </PropertyGroup>
+
+</Project>

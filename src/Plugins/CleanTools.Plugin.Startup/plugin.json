@@ -1,0 +1,21 @@
+{
+  "id": "com.cleantools.builtin.startup",
+  "name": "启动项管理",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "扫描并清理无效的开机启动项，包括注册表 Run 键和启动文件夹中找不到对应文件的条目",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.Startup.dll",
+    "entryClass": "CleanTools.Plugins.Startup.StartupManagerPlugin"
+  },
+  "category": "系统优化",
+  "tags": ["启动项", "开机加速", "注册表", "系统优化"],
+  "icon": "Rocket",
+  "permissions": ["registry.read", "registry.write", "filesystem.read", "filesystem.delete"]
+}

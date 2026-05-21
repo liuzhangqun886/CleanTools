@@ -1,0 +1,107 @@
+{
+  "id": "com.example.cleaner",
+  "name": "示例清理插件",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "这是一个示例插件，演示如何创建 CleanTools 社区插件。开发者可以复制此模板并修改以创建自己的插件。",
+  "license": "MIT",
+  "source": "Community",
+  "website": "https://github.com/cleantools/example-plugin",
+  "compatibility": {
+    "minHostVersion": "1.0.0"
+  },
+  "assembly": {
+    "main": "ExamplePlugin.dll",
+    "entryClass": "CleanTools.Plugins.Community.ExamplePlugin.ExampleCleanerPlugin"
+  },
+  "category": "示例",
+  "tags": ["示例", "模板", "教程"],
+  "icon": "Broom",
+  "enabled": true,
+  "permissions": {
+    "filesystem": {
+      "read": true,
+      "write": false,
+      "delete": true,
+      "paths": [
+        "%LOCALAPPDATA%\\ExampleApp",
+        "%TEMP%\\ExampleApp"
+      ]
+    },
+    "registry": {
+      "read": false,
+      "write": false,
+      "keys": []
+    },
+    "network": {
+      "enabled": false
+    },
+    "system": {
+      "processInfo": false,
+      "serviceControl": false,
+      "environmentVariables": false
+    }
+  },
+  "cleanItems": [
+    {
+      "id": "example-cache",
+      "name": "示例缓存",
+      "description": "ExampleApp 的缓存文件",
+      "icon": "Cached",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "example-cache-files",
+          "name": "缓存文件",
+          "description": "ExampleApp 缓存目录",
+          "enabled": true,
+          "paths": [
+            "%LOCALAPPDATA%\\ExampleApp\\Cache"
+          ],
+          "patterns": ["*.tmp", "*.cache"]
+        }
+      ]
+    },
+    {
+      "id": "example-logs",
+      "name": "示例日志",
+      "description": "ExampleApp 的日志文件",
+      "icon": "FileDocument",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "example-log-files",
+          "name": "日志文件",
+          "description": "ExampleApp 日志目录",
+          "enabled": true,
+          "paths": [
+            "%LOCALAPPDATA%\\ExampleApp\\Logs"
+          ],
+          "patterns": ["*.log"]
+        }
+      ]
+    },
+    {
+      "id": "example-temp",
+      "name": "示例临时文件",
+      "description": "ExampleApp 的临时文件",
+      "icon": "Delete",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "example-temp-files",
+          "name": "临时文件",
+          "description": "ExampleApp 临时目录",
+          "enabled": true,
+          "paths": [
+            "%TEMP%\\ExampleApp"
+          ],
+          "patterns": ["*"]
+        }
+      ]
+    }
+  ]
+}

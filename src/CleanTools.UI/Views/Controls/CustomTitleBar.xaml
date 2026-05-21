@@ -1,0 +1,188 @@
+<UserControl x:Class="CleanTools.UI.Views.Controls.CustomTitleBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Height="40">
+    
+    <Grid Background="{DynamicResource TitleBarBackground}">
+        <Grid.ColumnDefinitions>
+            <!-- Logo + Title -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- 中间空白区域（用于拖动） -->
+            <ColumnDefinition Width="*"/>
+            <!-- 状态指示器 -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- 窗口控制按钮 -->
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Logo + Title 区域 -->
+        <StackPanel Grid.Column="0" 
+                    Orientation="Horizontal" 
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center">
+            <!-- Logo -->
+            <md:PackIcon Kind="Broom" 
+                         Width="20" 
+                         Height="20"
+                         Foreground="{DynamicResource PrimaryBrush}"
+                         VerticalAlignment="Center"/>
+            
+            <!-- Title -->
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource PrimaryTextBrush}"
+                       Margin="8,0,0,0"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- 可拖动区域 -->
+        <Border Grid.Column="1" 
+                Background="Transparent"
+                MouseLeftButtonDown="DragArea_MouseLeftButtonDown"
+                MouseLeftButtonUp="DragArea_MouseLeftButtonUp"/>
+
+        <!-- 状态指示器区域已删除 -->
+
+        <!-- 窗口控制按钮 -->
+        <StackPanel Grid.Column="3" 
+                    Orientation="Horizontal">
+            
+            <!-- 主题切换按钮 -->
+            <Button x:Name="ThemeToggleButton"
+                    Width="40"
+                    Height="40"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="ThemeToggleButton_Click"
+                    ToolTip="切换主题">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource HoverBackground}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <md:PackIcon x:Name="ThemeIcon"
+                             Kind="WeatherSunny" 
+                             Width="18" 
+                             Height="18"
+                             Foreground="{DynamicResource PrimaryTextBrush}"/>
+            </Button>
+            
+            <!-- 最小化按钮 -->
+            <Button x:Name="MinimizeButton"
+                    Width="46"
+                    Height="40"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="MinimizeButton_Click"
+                    ToolTip="最小化">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource TitleBarHoverBrush}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <md:PackIcon Kind="WindowMinimize" 
+                             Width="16" 
+                             Height="16"
+                             Foreground="{DynamicResource PrimaryTextBrush}"/>
+            </Button>
+
+            <!-- 最大化/还原按钮 -->
+            <Button x:Name="MaximizeButton"
+                    Width="46"
+                    Height="40"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="MaximizeButton_Click"
+                    ToolTip="最大化">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource TitleBarHoverBrush}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <md:PackIcon x:Name="MaximizeIcon"
+                             Kind="WindowMaximize" 
+                             Width="16" 
+                             Height="16"
+                             Foreground="{DynamicResource PrimaryTextBrush}"/>
+            </Button>
+
+            <!-- 关闭按钮 -->
+            <Button x:Name="CloseButton"
+                    Width="46"
+                    Height="40"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="CloseButton_Click"
+                    ToolTip="关闭">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource TitleBarCloseHoverBrush}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <md:PackIcon x:Name="CloseIcon"
+                             Kind="Close" 
+                             Width="16" 
+                             Height="16"
+                             Foreground="{DynamicResource PrimaryTextBrush}"/>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

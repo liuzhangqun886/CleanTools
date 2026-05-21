@@ -1,0 +1,21 @@
+{
+  "id": "com.cleantools.builtin.registry",
+  "name": "注册表清理",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "扫描并清理失效的注册表项，包括 MUI 缓存、共享 DLL 引用、应用程序路径等，清理前自动备份",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.Registry.dll",
+    "entryClass": "CleanTools.Plugins.Registry.RegistryCleanerPlugin"
+  },
+  "category": "系统优化",
+  "tags": ["注册表", "系统优化", "MUI缓存", "共享DLL", "应用路径"],
+  "icon": "Database",
+  "permissions": ["registry.read", "registry.write"]
+}

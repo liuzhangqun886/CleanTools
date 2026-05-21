@@ -1,0 +1,262 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- UI层需要捕获所有异常以保持界面稳定 -->
+    <!-- NU1701: LiveCharts .NET Framework兼容性警告 -->
+    <NoWarn>$(NoWarn);CA1031;CA1062;NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CleanTools.Core\CleanTools.Core.csproj" />
+    <ProjectReference Include="..\CleanTools.PluginHost\CleanTools.PluginHost.csproj" />
+    <ProjectReference Include="..\Plugins\CleanTools.Plugin.CustomDirectory\CleanTools.Plugin.CustomDirectory.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>contentfiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\CleanTools.Plugin.RogueSoftware\CleanTools.Plugin.RogueSoftware.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>contentfiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\CleanTools.Plugin.Startup\CleanTools.Plugin.Startup.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>contentfiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\CleanTools.Plugin.Uninstaller\CleanTools.Plugin.Uninstaller.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>contentfiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\CleanTools.Plugin.Registry\CleanTools.Plugin.Registry.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>contentfiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\CleanTools.Plugin.DuplicateFinder\CleanTools.Plugin.DuplicateFinder.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>contentfiles</ExcludeAssets>
+    </ProjectReference>
+    <ProjectReference Include="..\CleanTools.AdminService\CleanTools.AdminService.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <!-- 三方插件（仅编译依赖，不复制到输出目录） -->
+    <ProjectReference Include="..\..\plugins\Official\OfficeClean\OfficeClean.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\..\plugins\Official\WpsClean\WpsClean.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\..\plugins\Community\ExamplePlugin\ExamplePlugin.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Material Design -->
+    <PackageReference Include="MaterialDesignThemes" Version="5.0.0" />
+    <PackageReference Include="MaterialDesignColors" Version="3.0.0" />
+    
+    <!-- MVVM Toolkit -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    
+    <!-- Charts (NU1701: .NET Framework兼容性警告) -->
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" NoWarn="NU1701" />
+    
+    <!-- Dialogs -->
+    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.0.1" />
+    
+    <!-- Dependency Injection -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- 编译后自动复制数据库文件 -->
+  <Target Name="CopyDatabaseFiles" AfterTargets="Build">
+    <PropertyGroup>
+      <SourceDbPath>$(ProjectDir)..\..\data\FileTypes.db</SourceDbPath>
+      <TargetDbDir>$(OutDir)data</TargetDbDir>
+      <TargetDbPath>$(TargetDbDir)\FileTypes.db</TargetDbPath>
+    </PropertyGroup>
+    
+    <Message Importance="high" Text="正在复制数据库文件..." />
+    
+    <!-- 创建data目录 -->
+    <MakeDir Directories="$(TargetDbDir)" Condition="!Exists('$(TargetDbDir)')" />
+    
+    <!-- 复制主数据库文件 -->
+    <Copy SourceFiles="$(SourceDbPath)" 
+          DestinationFiles="$(TargetDbPath)" 
+          SkipUnchangedFiles="false"
+          OverwriteReadOnlyFiles="true"
+          Retries="3"
+          RetryDelayMilliseconds="1000"
+          Condition="Exists('$(SourceDbPath)')" />
+    
+    <Message Importance="high" Text="数据库文件已复制: $(TargetDbPath)" Condition="Exists('$(SourceDbPath)')" />
+    <Warning Text="数据库文件不存在: $(SourceDbPath)" Condition="!Exists('$(SourceDbPath)')" />
+  </Target>
+
+  <!-- 编译后复制管理员服务 -->
+  <Target Name="CopyAdminService" AfterTargets="Build">
+    <PropertyGroup>
+      <AdminServiceSource>$(ProjectDir)..\CleanTools.AdminService\bin\$(Configuration)\net8.0-windows\CleanTools.AdminService.exe</AdminServiceSource>
+    </PropertyGroup>
+    
+    <Copy SourceFiles="$(AdminServiceSource)" 
+          DestinationFolder="$(OutDir)" 
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(AdminServiceSource)')" />
+    
+    <Message Importance="high" Text="管理员服务已复制: $(OutDir)CleanTools.AdminService.exe" Condition="Exists('$(AdminServiceSource)')" />
+  </Target>
+
+  <!-- 编译后复制内置插件到 plugins 目录 -->
+  <Target Name="CopyBuiltInPlugins" AfterTargets="Build">
+    <PropertyGroup>
+      <PluginsTarget>$(OutDir)plugins</PluginsTarget>
+    </PropertyGroup>
+    
+    <!-- 创建 plugins 目录 -->
+    <MakeDir Directories="$(PluginsTarget)" Condition="!Exists('$(PluginsTarget)')" />
+    
+    <!-- 复制 RogueSoftware 插件 -->
+    <MakeDir Directories="$(PluginsTarget)\RogueSoftware" Condition="!Exists('$(PluginsTarget)\RogueSoftware')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.RogueSoftware\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.RogueSoftware.dll"
+          DestinationFolder="$(PluginsTarget)\RogueSoftware"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.RogueSoftware\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.RogueSoftware.dll')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.RogueSoftware\plugin.json"
+          DestinationFolder="$(PluginsTarget)\RogueSoftware"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.RogueSoftware\plugin.json')" />
+    <!-- 复制 SQLite 依赖 -->
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.RogueSoftware\bin\$(Configuration)\net8.0-windows\System.Data.SQLite.dll"
+          DestinationFolder="$(PluginsTarget)\RogueSoftware"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.RogueSoftware\bin\$(Configuration)\net8.0-windows\System.Data.SQLite.dll')" />
+    
+    <!-- 复制 Startup 插件 -->
+    <MakeDir Directories="$(PluginsTarget)\Startup" Condition="!Exists('$(PluginsTarget)\Startup')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.Startup\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.Startup.dll"
+          DestinationFolder="$(PluginsTarget)\Startup"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.Startup\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.Startup.dll')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.Startup\plugin.json"
+          DestinationFolder="$(PluginsTarget)\Startup"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.Startup\plugin.json')" />
+
+    <!-- 复制 Uninstaller 插件 -->
+    <MakeDir Directories="$(PluginsTarget)\Uninstaller" Condition="!Exists('$(PluginsTarget)\Uninstaller')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.Uninstaller\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.Uninstaller.dll"
+          DestinationFolder="$(PluginsTarget)\Uninstaller"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.Uninstaller\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.Uninstaller.dll')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.Uninstaller\plugin.json"
+          DestinationFolder="$(PluginsTarget)\Uninstaller"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.Uninstaller\plugin.json')" />
+
+    <!-- 复制 Registry 插件 -->
+    <MakeDir Directories="$(PluginsTarget)\Registry" Condition="!Exists('$(PluginsTarget)\Registry')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.Registry\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.Registry.dll"
+          DestinationFolder="$(PluginsTarget)\Registry"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.Registry\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.Registry.dll')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.Registry\plugin.json"
+          DestinationFolder="$(PluginsTarget)\Registry"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.Registry\plugin.json')" />
+
+    <!-- 复制 DuplicateFinder 插件 -->
+    <MakeDir Directories="$(PluginsTarget)\DuplicateFinder" Condition="!Exists('$(PluginsTarget)\DuplicateFinder')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.DuplicateFinder\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.DuplicateFinder.dll"
+          DestinationFolder="$(PluginsTarget)\DuplicateFinder"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.DuplicateFinder\bin\$(Configuration)\net8.0-windows\CleanTools.Plugin.DuplicateFinder.dll')" />
+    <Copy SourceFiles="$(ProjectDir)..\Plugins\CleanTools.Plugin.DuplicateFinder\plugin.json"
+          DestinationFolder="$(PluginsTarget)\DuplicateFinder"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(ProjectDir)..\Plugins\CleanTools.Plugin.DuplicateFinder\plugin.json')" />
+
+    <Message Importance="high" Text="内置插件已复制到: $(PluginsTarget)" />
+  </Target>
+
+  <!-- 编译后复制 Everything 便携版和 SDK -->
+  <Target Name="CopyEverythingTools" AfterTargets="Build">
+    <PropertyGroup>
+      <LibsDir>$(ProjectDir)..\..\libs</LibsDir>
+      <EverythingTarget>$(OutDir)tools\Everything</EverythingTarget>
+      <EverythingPortableDir>$(LibsDir)\Everything-1.4.1.1032.x64</EverythingPortableDir>
+    </PropertyGroup>
+
+    <!-- 创建目录 -->
+    <MakeDir Directories="$(EverythingTarget)" Condition="!Exists('$(EverythingTarget)')" />
+
+    <!-- 复制便携版 Everything (优先) -->
+    <Copy SourceFiles="$(EverythingPortableDir)\Everything.exe"
+          DestinationFolder="$(EverythingTarget)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(EverythingPortableDir)\Everything.exe')" />
+    <Copy SourceFiles="$(EverythingPortableDir)\Everything.lng"
+          DestinationFolder="$(EverythingTarget)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(EverythingPortableDir)\Everything.lng')" />
+
+    <!-- 复制 Everything SDK DLL 到应用程序根目录 -->
+    <Copy SourceFiles="$(LibsDir)\Everything64.dll"
+          DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(LibsDir)\Everything64.dll')" />
+
+    <Message Importance="high" Text="Everything 便携版已复制: $(EverythingTarget)" />
+  </Target>
+
+  <!-- 发布时复制 Official 插件 -->
+  <Target Name="CopyOfficialPlugins" AfterTargets="Publish">
+    <PropertyGroup>
+      <OfficialPluginsSource>$(ProjectDir)..\..\plugins\Official</OfficialPluginsSource>
+      <OfficialPluginsTarget>$(PublishDir)plugins\Official</OfficialPluginsTarget>
+    </PropertyGroup>
+    
+    <!-- 创建目录结构 -->
+    <MakeDir Directories="$(PublishDir)plugins\Official" Condition="!Exists('$(PublishDir)plugins\Official')" />
+    <MakeDir Directories="$(PublishDir)plugins\Community" Condition="!Exists('$(PublishDir)plugins\Community')" />
+    
+    <!-- 复制 Official 插件（编译后的 DLL 和 plugin.json） -->
+    <ItemGroup>
+      <OfficialPluginFiles Include="$(OfficialPluginsSource)\**\bin\$(Configuration)\net8.0-windows\*.dll" />
+      <OfficialPluginFiles Include="$(OfficialPluginsSource)\**\bin\$(Configuration)\net8.0-windows\plugin.json" />
+    </ItemGroup>
+    
+    <Message Importance="high" Text="正在复制 Official 插件到发布目录..." />
+    
+    <!-- 复制 OfficeClean -->
+    <Copy SourceFiles="$(OfficialPluginsSource)\OfficeClean\bin\$(Configuration)\net8.0-windows\OfficeClean.dll"
+          DestinationFolder="$(OfficialPluginsTarget)\OfficeClean"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(OfficialPluginsSource)\OfficeClean\bin\$(Configuration)\net8.0-windows\OfficeClean.dll')" />
+    <Copy SourceFiles="$(OfficialPluginsSource)\OfficeClean\bin\$(Configuration)\net8.0-windows\plugin.json"
+          DestinationFolder="$(OfficialPluginsTarget)\OfficeClean"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(OfficialPluginsSource)\OfficeClean\bin\$(Configuration)\net8.0-windows\plugin.json')" />
+    
+    <!-- 复制 WpsClean -->
+    <Copy SourceFiles="$(OfficialPluginsSource)\WpsClean\bin\$(Configuration)\net8.0-windows\WpsClean.dll"
+          DestinationFolder="$(OfficialPluginsTarget)\WpsClean"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(OfficialPluginsSource)\WpsClean\bin\$(Configuration)\net8.0-windows\WpsClean.dll')" />
+    <Copy SourceFiles="$(OfficialPluginsSource)\WpsClean\bin\$(Configuration)\net8.0-windows\plugin.json"
+          DestinationFolder="$(OfficialPluginsTarget)\WpsClean"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(OfficialPluginsSource)\WpsClean\bin\$(Configuration)\net8.0-windows\plugin.json')" />
+    
+    <Message Importance="high" Text="Official 插件已复制到: $(OfficialPluginsTarget)" />
+  </Target>
+
+</Project>

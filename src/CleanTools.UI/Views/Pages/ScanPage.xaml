@@ -1,0 +1,573 @@
+<Page x:Class="CleanTools.UI.Views.Pages.ScanPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:converters="clr-namespace:CleanTools.UI.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="1000"
+      Title="扫描"
+      Background="{DynamicResource PrimaryBackgroundBrush}">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:BoolToVisibilityInverseConverter x:Key="InverseBoolToVisibilityConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <!-- 未扫描时的初始界面 -->
+        <Grid Visibility="{Binding IsScanning, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- 顶部标题区：标题 + 状态指示器 -->
+            <Border Grid.Row="0" 
+                    Background="Transparent"
+                    Padding="32,24,32,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- 左侧：页面标题 -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Scan.Title}"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBlock Text="{DynamicResource Scan.Description}"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Margin="0,6,0,0"/>
+                    </StackPanel>
+                    
+                    <!-- 右侧：状态指示器 -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Everything 状态 -->
+                        <Button Command="{Binding EverythingStatusClickCommand}" Cursor="Hand" Margin="0,0,10,0">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="EverythingBorder" CornerRadius="8" Padding="12,8" BorderThickness="1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#10B98115"/>
+                                                <Setter Property="BorderBrush" Value="#10B98140"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsEverythingReady}" Value="False">
+                                                        <Setter Property="Background" Value="#EF444415"/>
+                                                        <Setter Property="BorderBrush" Value="#EF444440"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Width="16" Height="16" VerticalAlignment="Center">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Kind" Value="Check"/>
+                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsEverythingReady}" Value="False">
+                                                                <Setter Property="Kind" Value="AlertCircle"/>
+                                                                <Setter Property="Foreground" Value="#EF4444"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                            <StackPanel Margin="8,0,0,0">
+                                                <TextBlock Text="Everything" FontSize="12" FontWeight="Medium">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#10B981"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsEverythingReady}" Value="False">
+                                                                    <Setter Property="Foreground" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding EverythingStatusText}" FontSize="10" Opacity="0.8">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#10B981"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsEverythingReady}" Value="False">
+                                                                    <Setter Property="Foreground" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="EverythingBorder" Property="Opacity" Value="0.85"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Database 状态 - 可点击更新 -->
+                        <Button Command="{Binding DatabaseStatusClickCommand}" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="DatabaseBorder" CornerRadius="8" Padding="12,8" BorderThickness="1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#10B98115"/>
+                                                <Setter Property="BorderBrush" Value="#10B98140"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsDatabaseUpdating}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource DatabaseUpdatingBackgroundBrush}"/>
+                                                        <Setter Property="BorderBrush" Value="{DynamicResource DatabaseUpdatingBorderBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsDatabaseReady}" Value="False">
+                                                        <Setter Property="Background" Value="#EF444415"/>
+                                                        <Setter Property="BorderBrush" Value="#EF444440"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Width="16" Height="16" VerticalAlignment="Center">
+                                                <materialDesign:PackIcon.Style>
+                                                    <Style TargetType="materialDesign:PackIcon">
+                                                        <Setter Property="Kind" Value="Check"/>
+                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsDatabaseUpdating}" Value="True">
+                                                                <Setter Property="Kind" Value="Refresh"/>
+                                                                <Setter Property="Foreground" Value="{DynamicResource DatabaseUpdatingForegroundBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsDatabaseReady}" Value="False">
+                                                                <Setter Property="Kind" Value="AlertCircle"/>
+                                                                <Setter Property="Foreground" Value="#EF4444"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </materialDesign:PackIcon.Style>
+                                            </materialDesign:PackIcon>
+                                            <StackPanel Margin="8,0,0,0">
+                                                <TextBlock Text="{DynamicResource Scan.Database}" FontSize="12" FontWeight="Medium">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#10B981"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsDatabaseUpdating}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource DatabaseUpdatingForegroundBrush}"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsDatabaseReady}" Value="False">
+                                                                    <Setter Property="Foreground" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding DatabaseStatusText}" FontSize="10" Opacity="0.8">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#10B981"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsDatabaseUpdating}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource DatabaseUpdatingForegroundBrush}"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsDatabaseReady}" Value="False">
+                                                                    <Setter Property="Foreground" Value="#EF4444"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="DatabaseBorder" Property="Opacity" Value="0.85"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            
+            <!-- 主内容区：居中显示扫描内容 -->
+            <Grid Grid.Row="1">
+                <!-- 渐变背景卡片 -->
+                <Border Margin="24" CornerRadius="16" BorderThickness="1"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        Background="{DynamicResource CardBackgroundBrush}">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="2" Opacity="0.08"/>
+                    </Border.Effect>
+                    
+                    <!-- 渐变装饰背景 -->
+                    <Border CornerRadius="16">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                <GradientStop Color="{DynamicResource ScanPageGradientTop}" Offset="0"/>
+                                <GradientStop Color="{DynamicResource ScanPageGradientBottom}" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+                            <!-- 大搜索图标 -->
+                            <Border Width="80" Height="80" CornerRadius="18" HorizontalAlignment="Center" Margin="0,0,0,24">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#3B82F6" Offset="0"/>
+                                        <GradientStop Color="#2563EB" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#3B82F6" BlurRadius="20" ShadowDepth="0" Opacity="0.35"/>
+                                </Border.Effect>
+                                <materialDesign:PackIcon Kind="Magnify" Width="40" Height="40" Foreground="White"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            
+                            <!-- 标题 -->
+                            <TextBlock Text="{DynamicResource Scan.SystemScan}" FontSize="26" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                       HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+                            <!-- 描述 -->
+                            <TextBlock Text="{DynamicResource Scan.SystemScanDesc}"
+                                       FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}"
+                                       HorizontalAlignment="Center" TextWrapping="Wrap"
+                                       TextAlignment="Center" MaxWidth="380" Margin="0,0,0,32"/>
+                            
+                            <!-- 开始扫描按钮 -->
+                            <Button Command="{Binding StartScanCommand}" HorizontalAlignment="Center" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="ButtonBorder" CornerRadius="12" Padding="40,14">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#2563EB" Offset="0"/>
+                                                    <GradientStop Color="#1D4ED8" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="#3B82F6" BlurRadius="16" ShadowDepth="0" Opacity="0.25"/>
+                                            </Border.Effect>
+                                            <TextBlock Text="{DynamicResource Scan.StartScan}" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ButtonBorder" Property="Background">
+                                                    <Setter.Value>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                            <GradientStop Color="#1D4ED8" Offset="0"/>
+                                                            <GradientStop Color="#1E40AF" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="ButtonBorder" Property="Background" Value="#6B7280"/>
+                                                <Setter TargetName="ButtonBorder" Property="Effect" Value="{x:Null}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            
+                            <!-- 已启用插件列表 - 小卡片样式 -->
+                            <StackPanel Margin="0,32,0,0" HorizontalAlignment="Center" MaxWidth="500">
+                                <TextBlock Text="{DynamicResource Scan.EnabledPlugins}" FontSize="12"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                           HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                                
+                                <!-- 插件小卡片 WrapPanel - 扁平化显示所有插件 -->
+                                <ItemsControl ItemsSource="{Binding ModuleCategories}" HorizontalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <!-- 每个分类的插件 -->
+                                            <ItemsControl ItemsSource="{Binding Modules}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel Orientation="Horizontal"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!-- 小卡片 - 带随机颜色 -->
+                                                        <Border CornerRadius="6" Padding="10,6" Margin="3"
+                                                                Background="{Binding CardBackgroundBrush}"
+                                                                BorderBrush="{Binding CardBorderBrush}"
+                                                                BorderThickness="1">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <materialDesign:PackIcon Kind="{Binding Icon}" 
+                                                                           Width="14" Height="14"
+                                                                           Foreground="{Binding CardColorBrush}"
+                                                                           VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="{Binding Name}" FontSize="12"
+                                                                           Foreground="{Binding CardColorBrush}"
+                                                                           VerticalAlignment="Center"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- 扫描进行中视图 -->
+        <Grid Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 顶部标题区 -->
+            <Border Grid.Row="0" 
+                    Background="Transparent"
+                    Padding="32,24,32,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- 左侧：页面标题 -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Scan.Title}"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBlock Text="{DynamicResource Scan.Description}"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Margin="0,6,0,0"/>
+                    </StackPanel>
+                    
+                    <!-- 右侧：状态指示器 -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Everything 状态 -->
+                        <Border CornerRadius="8" Padding="12,8" BorderThickness="1" Margin="0,0,10,0"
+                                Background="#10B98115" BorderBrush="#10B98140">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Check" Width="16" Height="16" 
+                                                         Foreground="#10B981" VerticalAlignment="Center"/>
+                                <StackPanel Margin="8,0,0,0">
+                                    <TextBlock Text="Everything" FontSize="12" FontWeight="Medium" Foreground="#10B981"/>
+                                    <TextBlock Text="{Binding EverythingStatusText}" FontSize="10" Foreground="#10B981" Opacity="0.8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Database 状态 -->
+                        <Border CornerRadius="8" Padding="12,8" BorderThickness="1"
+                                Background="#10B98115" BorderBrush="#10B98140">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Check" Width="16" Height="16" 
+                                                         Foreground="#10B981" VerticalAlignment="Center"/>
+                                <StackPanel Margin="8,0,0,0">
+                                    <TextBlock Text="数据库" FontSize="12" FontWeight="Medium" Foreground="#10B981"/>
+                                    <TextBlock Text="{Binding DatabaseStatusText}" FontSize="10" Foreground="#10B981" Opacity="0.8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 主内容区 -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,20">
+                    <!-- 扫描状态条 - 窄长条样式 -->
+                    <Border CornerRadius="12" BorderThickness="1" Margin="0,0,0,16"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            Background="{DynamicResource CardBackgroundBrush}"
+                            Padding="20,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- 左侧：图标 + 状态文字 -->
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="40" Height="40" CornerRadius="10" Margin="0,0,14,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#10B981" Offset="0"/>
+                                            <GradientStop Color="#059669" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <materialDesign:PackIcon Kind="Radar" Width="22" Height="22" Foreground="White"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Scan.ScanningSystem}" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                    <TextBlock Text="{DynamicResource Scan.ScanningDesc}" FontSize="12"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <!-- 中间：加载动画 -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="Loading" Width="20" Height="20" 
+                                                         Foreground="#3B82F6" VerticalAlignment="Center">
+                                    <materialDesign:PackIcon.RenderTransform>
+                                        <RotateTransform x:Name="ScanLoadingRotate" CenterX="10" CenterY="10"/>
+                                    </materialDesign:PackIcon.RenderTransform>
+                                    <materialDesign:PackIcon.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetName="ScanLoadingRotate"
+                                                                     Storyboard.TargetProperty="Angle"
+                                                                     From="0" To="360" Duration="0:0:1"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </materialDesign:PackIcon.Triggers>
+                                </materialDesign:PackIcon>
+                                <TextBlock Text="{DynamicResource Scan.Scanning}" FontSize="13" Foreground="#3B82F6"
+                                           VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            
+                            <!-- 右侧：停止按钮 -->
+                            <Button Grid.Column="2" Command="{Binding StopScanCommand}" Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="StopBorder" CornerRadius="8" Padding="16,8"
+                                                Background="Transparent" BorderThickness="1"
+                                                BorderBrush="{DynamicResource BorderBrush}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <materialDesign:PackIcon Kind="Stop" Width="16" Height="16" 
+                                                                         Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                         VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <TextBlock Text="{DynamicResource Scan.Stop}" FontSize="13"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="StopBorder" Property="Background" Value="#EF444415"/>
+                                                <Setter TargetName="StopBorder" Property="BorderBrush" Value="#EF4444"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- 扫描进度卡片 -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" 
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" 
+                            CornerRadius="16" Padding="24" Margin="0,0,0,20">
+                        <StackPanel>
+                            <!-- 进度标题行 -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#3B82F6" Offset="0"/>
+                                                <GradientStop Color="#2563EB" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <materialDesign:PackIcon Kind="Magnify" Width="24" Height="24" Foreground="White"
+                                                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{DynamicResource Scan.ScanProgress}" FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                        <TextBlock Text="{Binding CurrentPath}" FontSize="12" 
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   MaxWidth="500" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding FoundItemsCount}" FontSize="28" FontWeight="Bold" Foreground="#3B82F6"/>
+                                    <TextBlock Text="{DynamicResource Scan.Items}" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}"
+                                               VerticalAlignment="Bottom" Margin="4,0,0,4"/>
+                                </StackPanel>
+                            </Grid>
+                            
+                            <!-- 进度条 -->
+                            <Border CornerRadius="4" Background="{DynamicResource PrimaryBackgroundBrush}" Height="8">
+                                <ProgressBar Height="8" IsIndeterminate="True" Foreground="#3B82F6"
+                                             Background="Transparent" BorderThickness="0"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 扫描结果列表 -->
+                    <Border Background="{DynamicResource CardBackgroundBrush}" 
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="16"
+                            MinHeight="200">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            
+                            <Border Grid.Row="0" Padding="20,16" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                                <TextBlock Text="{DynamicResource Scan.ScanResult}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            </Border>
+                            
+                            <ItemsControl Grid.Row="1" ItemsSource="{Binding ScanLogs}" Margin="16">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource PrimaryBackgroundBrush}" 
+                                                CornerRadius="8" Padding="12,10" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <materialDesign:PackIcon Grid.Column="0" Kind="FileDocument" Width="16" Height="16"
+                                                                         Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                         VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding}" FontSize="12"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

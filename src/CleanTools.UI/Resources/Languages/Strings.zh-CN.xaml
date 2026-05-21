@@ -1,0 +1,418 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- 应用通用 -->
+    <sys:String x:Key="App.Name">CleanTools</sys:String>
+    <sys:String x:Key="App.Confirm">确认</sys:String>
+    <sys:String x:Key="App.Cancel">取消</sys:String>
+    <sys:String x:Key="App.Close">关闭</sys:String>
+    <sys:String x:Key="App.Save">保存</sys:String>
+    <sys:String x:Key="App.Delete">删除</sys:String>
+    <sys:String x:Key="App.Edit">编辑</sys:String>
+    <sys:String x:Key="App.Add">添加</sys:String>
+    <sys:String x:Key="App.Remove">移除</sys:String>
+    <sys:String x:Key="App.Refresh">刷新</sys:String>
+    <sys:String x:Key="App.Loading">加载中...</sys:String>
+    <sys:String x:Key="App.Error">错误</sys:String>
+    <sys:String x:Key="App.Success">成功</sys:String>
+    <sys:String x:Key="App.Warning">警告</sys:String>
+    <sys:String x:Key="App.Info">提示</sys:String>
+    <sys:String x:Key="App.Yes">是</sys:String>
+    <sys:String x:Key="App.No">否</sys:String>
+    <sys:String x:Key="App.All">全部</sys:String>
+    <sys:String x:Key="App.None">无</sys:String>
+    <sys:String x:Key="App.Search">搜索</sys:String>
+    <sys:String x:Key="App.SearchPlaceholder">搜索...</sys:String>
+
+    <!-- 侧边栏 -->
+    <sys:String x:Key="Sidebar.DoubleClickToggle">双击切换折叠状态</sys:String>
+    <sys:String x:Key="Sidebar.Version">版本 {0}</sys:String>
+    <sys:String x:Key="Sidebar.VersionDisplay">版本 2.5.0</sys:String>
+
+    <!-- 导航菜单 -->
+    <sys:String x:Key="Nav.Scan">扫描清理</sys:String>
+    <sys:String x:Key="Nav.Plugins">内置插件</sys:String>
+    <sys:String x:Key="Nav.ThirdParty">三方插件</sys:String>
+    <sys:String x:Key="Nav.Database">数据管理</sys:String>
+    <sys:String x:Key="Nav.Settings">软件设置</sys:String>
+    <sys:String x:Key="Nav.Help">帮助</sys:String>
+    <sys:String x:Key="Nav.About">关于</sys:String>
+
+    <!-- 扫描页面 -->
+    <sys:String x:Key="Scan.Title">扫描清理</sys:String>
+    <sys:String x:Key="Scan.Description">扫描系统垃圾文件，一键清理释放空间</sys:String>
+    <sys:String x:Key="Scan.StartScan">开始扫描</sys:String>
+    <sys:String x:Key="Scan.StopScan">停止扫描</sys:String>
+    <sys:String x:Key="Scan.Stop">停止</sys:String>
+    <sys:String x:Key="Scan.Scanning">正在扫描...</sys:String>
+    <sys:String x:Key="Scan.ScanningSystem">正在扫描系统</sys:String>
+    <sys:String x:Key="Scan.ScanningDesc">根据已启用插件的配置扫描垃圾文件</sys:String>
+    <sys:String x:Key="Scan.ScanComplete">扫描完成</sys:String>
+    <sys:String x:Key="Scan.SystemScan">系统扫描</sys:String>
+    <sys:String x:Key="Scan.SystemScanDesc">根据已启用插件的配置扫描并清理系统垃圾文件</sys:String>
+    <sys:String x:Key="Scan.EnabledPlugins">已启用的插件</sys:String>
+    <sys:String x:Key="Scan.ScanResult">扫描结果</sys:String>
+    <sys:String x:Key="Scan.Items">项</sys:String>
+    <sys:String x:Key="Scan.Database">数据库</sys:String>
+    <sys:String x:Key="Scan.NoJunk">未发现垃圾文件</sys:String>
+    <sys:String x:Key="Scan.FoundJunk">发现垃圾文件</sys:String>
+    <sys:String x:Key="Scan.TotalSize">总大小</sys:String>
+    <sys:String x:Key="Scan.TotalFiles">文件数量</sys:String>
+    <sys:String x:Key="Scan.SelectAll">全选</sys:String>
+    <sys:String x:Key="Scan.DeselectAll">取消全选</sys:String>
+    <sys:String x:Key="Scan.CleanSelected">清理选中</sys:String>
+    <sys:String x:Key="Scan.QuickScan">快速扫描</sys:String>
+    <sys:String x:Key="Scan.DeepScan">深度扫描</sys:String>
+    <sys:String x:Key="Scan.CustomScan">自定义扫描</sys:String>
+    <sys:String x:Key="Scan.ScanProgress">扫描进度</sys:String>
+    <sys:String x:Key="Scan.ScanTime">扫描耗时</sys:String>
+    <sys:String x:Key="Scan.PluginCount">插件数量</sys:String>
+    <sys:String x:Key="Scan.LastScan">上次扫描</sys:String>
+    <sys:String x:Key="Scan.Never">从未</sys:String>
+
+    <!-- 清理页面 -->
+    <sys:String x:Key="Clean.Title">清理结果</sys:String>
+    <sys:String x:Key="Clean.ScanResult">扫描结果</sys:String>
+    <sys:String x:Key="Clean.Description">查看扫描结果，选择要清理的文件</sys:String>
+    <sys:String x:Key="Clean.BackToScan">返回扫描</sys:String>
+    <sys:String x:Key="Clean.InitSuccess">初始化成功</sys:String>
+    <sys:String x:Key="Clean.StartClean">开始清理</sys:String>
+    <sys:String x:Key="Clean.StopClean">停止清理</sys:String>
+    <sys:String x:Key="Clean.Cleaning">正在清理...</sys:String>
+    <sys:String x:Key="Clean.CleanComplete">清理完成</sys:String>
+    <sys:String x:Key="Clean.CleanFailed">清理失败</sys:String>
+    <sys:String x:Key="Clean.CleanedSize">已清理空间</sys:String>
+    <sys:String x:Key="Clean.CleanedFiles">已清理文件</sys:String>
+    <sys:String x:Key="Clean.FailedFiles">失败文件</sys:String>
+    <sys:String x:Key="Clean.SkippedFiles">跳过文件</sys:String>
+    <sys:String x:Key="Clean.CleanProgress">清理进度</sys:String>
+    <sys:String x:Key="Clean.MoveToRecycleBin">移至回收站</sys:String>
+    <sys:String x:Key="Clean.PermanentDelete">永久删除</sys:String>
+    <sys:String x:Key="Clean.ConfirmClean">确认清理</sys:String>
+    <sys:String x:Key="Clean.ConfirmCleanMessage">确定要清理选中的文件吗？</sys:String>
+    <sys:String x:Key="Clean.ExportReport">导出报告</sys:String>
+    <sys:String x:Key="Clean.ViewDetails">查看详情</sys:String>
+
+    <!-- 插件页面 -->
+    <sys:String x:Key="Plugins.OfficialBadge">官方认证</sys:String>
+    <sys:String x:Key="Plugins.Categories">分类</sys:String>
+    <sys:String x:Key="Plugins.ConfigItems">配置项</sys:String>
+    <sys:String x:Key="Plugins.Running">运行中</sys:String>
+    <sys:String x:Key="Plugins.ConfigPlugin">配置插件</sys:String>
+    <sys:String x:Key="Plugins.Title">内置插件</sys:String>
+    <sys:String x:Key="Plugins.TitleDesc">由 CleanTools 官方提供的清理插件，安全可靠</sys:String>
+    <sys:String x:Key="Plugins.OfficialPlugins">官方插件</sys:String>
+    <sys:String x:Key="Plugins.ProfessionalTools">专业清理工具</sys:String>
+    <sys:String x:Key="Plugins.Enabled">已启用</sys:String>
+    <sys:String x:Key="Plugins.Disabled">已禁用</sys:String>
+    <sys:String x:Key="Plugins.ActivePlugins">活跃插件</sys:String>
+    <sys:String x:Key="Plugins.InactivePlugins">未启用</sys:String>
+    <sys:String x:Key="Plugins.Configure">配置</sys:String>
+    <sys:String x:Key="Plugins.Enable">启用</sys:String>
+    <sys:String x:Key="Plugins.Disable">禁用</sys:String>
+    <sys:String x:Key="Plugins.PluginCount">插件总数</sys:String>
+    <sys:String x:Key="Plugins.EnabledCount">已启用</sys:String>
+    <sys:String x:Key="Plugins.DisabledCount">已禁用</sys:String>
+    <sys:String x:Key="Plugins.Author">作者</sys:String>
+    <sys:String x:Key="Plugins.Version">版本</sys:String>
+    <sys:String x:Key="Plugins.Description">描述</sys:String>
+
+    <!-- 三方插件页面 -->
+    <sys:String x:Key="ThirdParty.Title">三方插件</sys:String>
+    <sys:String x:Key="ThirdParty.TitleDesc">社区开发者提供的扩展插件，丰富系统清理功能</sys:String>
+    <sys:String x:Key="ThirdParty.TotalPlugins">插件总数</sys:String>
+    <sys:String x:Key="ThirdParty.PluginsUnit">个插件</sys:String>
+    <sys:String x:Key="ThirdParty.Running">运行中</sys:String>
+    <sys:String x:Key="ThirdParty.ActivePlugins">活跃插件</sys:String>
+    <sys:String x:Key="ThirdParty.RecycleBin">回收站</sys:String>
+    <sys:String x:Key="ThirdParty.PendingDelete">待清理</sys:String>
+    <sys:String x:Key="ThirdParty.Uninstall">卸载</sys:String>
+    <sys:String x:Key="ThirdParty.Install">安装</sys:String>
+    <sys:String x:Key="ThirdParty.InstallFromFile">从文件安装</sys:String>
+    <sys:String x:Key="ThirdParty.SearchPlaceholder">搜索插件...</sys:String>
+    <sys:String x:Key="ThirdParty.NoPlugins">暂无三方插件</sys:String>
+    <sys:String x:Key="ThirdParty.ConfirmUninstall">确认卸载</sys:String>
+    <sys:String x:Key="ThirdParty.ConfirmUninstallMessage">确定要卸载此插件吗？</sys:String>
+
+    <!-- 数据库管理页面 -->
+    <sys:String x:Key="Database.Title">数据管理</sys:String>
+    <sys:String x:Key="Database.Description">管理数据库配置和查看历史操作记录</sys:String>
+    <sys:String x:Key="Database.FileTypes">文件类型</sys:String>
+    <sys:String x:Key="Database.ScanHistory">扫描历史</sys:String>
+    <sys:String x:Key="Database.CleanHistory">清理历史</sys:String>
+    <sys:String x:Key="Database.AddType">添加类型</sys:String>
+    <sys:String x:Key="Database.EditType">编辑类型</sys:String>
+    <sys:String x:Key="Database.DeleteType">删除类型</sys:String>
+    <sys:String x:Key="Database.ClearHistory">清空历史</sys:String>
+    <sys:String x:Key="Database.ExportData">导出数据</sys:String>
+    <sys:String x:Key="Database.ImportData">导入数据</sys:String>
+    <sys:String x:Key="Database.TotalCleanCount">总清理次数</sys:String>
+    <sys:String x:Key="Database.ScansUnit">次扫描</sys:String>
+    <sys:String x:Key="Database.SpaceSaved">节省空间</sys:String>
+    <sys:String x:Key="Database.Freed">已释放</sys:String>
+    <sys:String x:Key="Database.CleanItems">清理项目</sys:String>
+    <sys:String x:Key="Database.FilesUnit">个文件</sys:String>
+    <sys:String x:Key="Database.LastClean">上次清理</sys:String>
+    <sys:String x:Key="Database.RecentActivity">最近活动</sys:String>
+    <sys:String x:Key="Database.RogueRules">流氓软件检测规则</sys:String>
+    <sys:String x:Key="Database.FolderPatterns">目录特征</sys:String>
+    <sys:String x:Key="Database.SignatureBlacklist">签名黑名单</sys:String>
+    <sys:String x:Key="Database.ItemsUnit">条</sys:String>
+    <sys:String x:Key="Database.LastUpdate">上次更新</sys:String>
+    <sys:String x:Key="Database.DataSource">数据来源</sys:String>
+    <sys:String x:Key="Database.ConfigureSource">配置源</sys:String>
+    <sys:String x:Key="Database.OnlineUpdate">在线更新</sys:String>
+    <sys:String x:Key="Database.DatabaseMgmt">数据库管理</sys:String>
+    <sys:String x:Key="Database.ConfigItemsCount">个配置项</sys:String>
+    <sys:String x:Key="Database.ClickToManage">点击管理进入详细配置</sys:String>
+    <sys:String x:Key="Database.Refresh">刷新</sys:String>
+    <sys:String x:Key="Database.Export">导出</sys:String>
+    <sys:String x:Key="Database.History">历史记录</sys:String>
+    <sys:String x:Key="Database.Recent3Days">最近 3 天</sys:String>
+    <sys:String x:Key="Database.RecordsUnit">条记录</sys:String>
+    <sys:String x:Key="Database.Total">共</sys:String>
+
+    <!-- 设置页面 -->
+    <sys:String x:Key="Settings.Title">软件设置</sys:String>
+    <sys:String x:Key="Settings.Description">管理应用程序的偏好设置与功能选项</sys:String>
+    <sys:String x:Key="Settings.General">常规设置</sys:String>
+    <sys:String x:Key="Settings.GeneralDesc">系统启动与运行行为</sys:String>
+    <sys:String x:Key="Settings.Theme">主题设置</sys:String>
+    <sys:String x:Key="Settings.ThemeDesc">切换深色/浅色模式</sys:String>
+    <sys:String x:Key="Settings.DarkMode">深色模式</sys:String>
+    <sys:String x:Key="Settings.LightMode">浅色模式</sys:String>
+    <sys:String x:Key="Settings.Light">浅色</sys:String>
+    <sys:String x:Key="Settings.Dark">深色</sys:String>
+    <sys:String x:Key="Settings.Language">语言</sys:String>
+    <sys:String x:Key="Settings.LanguageDesc">中文 / English</sys:String>
+    <sys:String x:Key="Settings.AutoStart">开机自启动</sys:String>
+    <sys:String x:Key="Settings.AutoStartDesc">系统启动时自动运行 CleanTools</sys:String>
+    <sys:String x:Key="Settings.MinimizeToTray">最小化到托盘</sys:String>
+    <sys:String x:Key="Settings.CheckUpdates">启动时检查更新</sys:String>
+    <sys:String x:Key="Settings.CleanSettings">清理设置</sys:String>
+    <sys:String x:Key="Settings.ConfirmBeforeClean">清理前确认</sys:String>
+    <sys:String x:Key="Settings.MoveToRecycleBin">移至回收站</sys:String>
+    <sys:String x:Key="Settings.MaxParallelTasks">最大并行任务数</sys:String>
+    <sys:String x:Key="Settings.Notifications">通知提醒</sys:String>
+    <sys:String x:Key="Settings.NotificationsDesc">在任务栏显示清理完成通知</sys:String>
+    <sys:String x:Key="Settings.EnableNotifications">启用通知</sys:String>
+    <sys:String x:Key="Settings.AutoClean">自动清理</sys:String>
+    <sys:String x:Key="Settings.AutoCleanDesc">每隔 7 天自动执行一次快速扫描</sys:String>
+    <sys:String x:Key="Settings.Personalization">个性化</sys:String>
+    <sys:String x:Key="Settings.PersonalizationDesc">界面外观与语言</sys:String>
+    <sys:String x:Key="Settings.StartPage">启动页面</sys:String>
+    <sys:String x:Key="Settings.StartPageDesc">自定义启动时显示的页面</sys:String>
+    <sys:String x:Key="Settings.StartPage.Scan">扫描清理</sys:String>
+    <sys:String x:Key="Settings.StartPage.Plugins">插件管理</sys:String>
+    <sys:String x:Key="Settings.StartPage.Data">数据管理</sys:String>
+    <sys:String x:Key="Settings.OtherOptions">其他选项</sys:String>
+    <sys:String x:Key="Settings.OtherOptionsDesc">高级功能与维护</sys:String>
+    <sys:String x:Key="Settings.UserExperience">用户体验计划</sys:String>
+    <sys:String x:Key="Settings.UserExperienceDesc">匿名发送使用统计以帮助改进软件</sys:String>
+    <sys:String x:Key="Settings.BetaUpdate">接收 Beta 更新</sys:String>
+    <sys:String x:Key="Settings.BetaUpdateDesc">提前体验新功能（可能不稳定）</sys:String>
+    <sys:String x:Key="Settings.MaintenanceTools">维护工具</sys:String>
+    <sys:String x:Key="Settings.ExportLogs">导出调试日志</sys:String>
+    <sys:String x:Key="Settings.ResetAll">重置所有设置</sys:String>
+    <sys:String x:Key="Settings.ResetSettings">重置设置</sys:String>
+    <sys:String x:Key="Settings.ResetConfirm">确定要重置所有设置为默认值吗？</sys:String>
+    <sys:String x:Key="Settings.SaveSuccess">设置已保存</sys:String>
+    <sys:String x:Key="Settings.ResetSuccess">设置已重置为默认值</sys:String>
+    <sys:String x:Key="Settings.About">关于</sys:String>
+
+    <!-- 帮助页面 -->
+    <sys:String x:Key="Help.Title">帮助</sys:String>
+    <sys:String x:Key="Help.PageTitle">软件帮助</sys:String>
+    <sys:String x:Key="Help.WelcomeTitle">我们能为您提供什么帮助？</sys:String>
+    <sys:String x:Key="Help.SearchPlaceholder">搜索问题、功能或教程...</sys:String>
+    <sys:String x:Key="Help.UserGuide">用户指南</sys:String>
+    <sys:String x:Key="Help.FAQ">常见问题</sys:String>
+    <sys:String x:Key="Help.Feedback">反馈问题</sys:String>
+    <sys:String x:Key="Help.CheckUpdate">检查更新</sys:String>
+    <sys:String x:Key="Help.QuickStart">快速入门</sys:String>
+    <sys:String x:Key="Help.QuickStart.WhatIs">CleanTools 是什么？</sys:String>
+    <sys:String x:Key="Help.QuickStart.FirstScan">如何进行第一次全面扫描？</sys:String>
+    <sys:String x:Key="Help.QuickStart.DarkMode">深色模式与个性化设置</sys:String>
+    <sys:String x:Key="Help.QuickStart.Shortcuts">快捷键列表</sys:String>
+    <sys:String x:Key="Help.CleanOptimize">清理与优化</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.Results">扫描结果说明</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.SafeClean">如何安全地清理系统垃圾？</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.LargeFiles">大文件清理指南</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.Recovery">恢复误删文件</sys:String>
+    <sys:String x:Key="Help.DataManagement">数据管理</sys:String>
+    <sys:String x:Key="Help.DataManagement.Backup">备份重要数据</sys:String>
+    <sys:String x:Key="Help.DataManagement.Migration">数据迁移工具使用教程</sys:String>
+    <sys:String x:Key="Help.DataManagement.Report">空间分析报告解读</sys:String>
+    <sys:String x:Key="Help.DataManagement.Duplicates">重复文件查找功能</sys:String>
+    <sys:String x:Key="Help.PluginSystem">插件系统</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Install">如何安装第三方插件？</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Recommended">官方插件推荐列表</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Docs">插件开发文档</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Security">插件安全机制说明</sys:String>
+    <sys:String x:Key="Help.Copyright">© 2024 CleanTools Inc. 保留所有权利。</sys:String>
+
+    <!-- 关于页面 -->
+    <sys:String x:Key="About.Title">关于我们</sys:String>
+    <sys:String x:Key="About.Version">版本</sys:String>
+    <sys:String x:Key="About.Copyright">版权所有</sys:String>
+    <sys:String x:Key="About.License">许可协议</sys:String>
+    <sys:String x:Key="About.Website">官方网站</sys:String>
+    <sys:String x:Key="About.GitHub">GitHub</sys:String>
+    <sys:String x:Key="About.CheckUpdate">检查更新</sys:String>
+    <sys:String x:Key="About.ReleaseUrl">发布地址</sys:String>
+    <sys:String x:Key="About.ThirdPartyComponents">第三方组件</sys:String>
+    <sys:String x:Key="About.EverythingDesc"> - 文件搜索引擎 © voidtools</sys:String>
+
+    <!-- 对话框 -->
+    <sys:String x:Key="Dialog.Confirm">确认</sys:String>
+    <sys:String x:Key="Dialog.Cancel">取消</sys:String>
+    <sys:String x:Key="Dialog.OK">确定</sys:String>
+    <sys:String x:Key="Dialog.Error">错误</sys:String>
+    <sys:String x:Key="Dialog.Warning">警告</sys:String>
+    <sys:String x:Key="Dialog.Info">提示</sys:String>
+
+    <!-- 文件大小单位 -->
+    <sys:String x:Key="Size.Bytes">字节</sys:String>
+    <sys:String x:Key="Size.KB">KB</sys:String>
+    <sys:String x:Key="Size.MB">MB</sys:String>
+    <sys:String x:Key="Size.GB">GB</sys:String>
+    <sys:String x:Key="Size.TB">TB</sys:String>
+
+    <!-- 时间相关 -->
+    <sys:String x:Key="Time.Just">刚刚</sys:String>
+    <sys:String x:Key="Time.MinutesAgo">{0} 分钟前</sys:String>
+    <sys:String x:Key="Time.HoursAgo">{0} 小时前</sys:String>
+    <sys:String x:Key="Time.DaysAgo">{0} 天前</sys:String>
+
+    <!-- 清理报告 -->
+    <sys:String x:Key="Report.Title">清理报告</sys:String>
+    <sys:String x:Key="Report.Subtitle">查看清理操作的详细结果</sys:String>
+    <sys:String x:Key="Report.Summary">清理摘要</sys:String>
+    <sys:String x:Key="Report.Details">详细信息</sys:String>
+    <sys:String x:Key="Report.Success">成功</sys:String>
+    <sys:String x:Key="Report.Failed">失败</sys:String>
+    <sys:String x:Key="Report.Skipped">跳过</sys:String>
+    <sys:String x:Key="Report.FreedSpace">释放空间</sys:String>
+    <sys:String x:Key="Report.SuccessItems">成功项</sys:String>
+    <sys:String x:Key="Report.FailedItems">失败项</sys:String>
+    <sys:String x:Key="Report.SkippedItems">跳过项</sys:String>
+    <sys:String x:Key="Report.CompletedAt">清理完成时间：</sys:String>
+    <sys:String x:Key="Report.Close">关闭</sys:String>
+    <sys:String x:Key="Report.GeneratedAt">生成时间</sys:String>
+    <sys:String x:Key="Report.Duration">耗时</sys:String>
+    <sys:String x:Key="Report.ExportHtml">导出 HTML</sys:String>
+    <sys:String x:Key="Report.ExportJson">导出 JSON</sys:String>
+    <sys:String x:Key="Report.ExportCsv">导出 CSV</sys:String>
+    <sys:String x:Key="Report.ExportTxt">导出 TXT</sys:String>
+    <sys:String x:Key="Report.ExportHtmlTooltip">导出为 HTML 格式，可在浏览器查看和打印</sys:String>
+    <sys:String x:Key="Report.ExportJsonTooltip">导出为 JSON 格式，便于程序处理</sys:String>
+    <sys:String x:Key="Report.ExportCsvTooltip">导出为 CSV 格式，可用 Excel 打开</sys:String>
+    <sys:String x:Key="Report.ExportTxtTooltip">导出为纯文本格式</sys:String>
+
+    <!-- Everything 相关 -->
+    <sys:String x:Key="Everything.NotRunning">Everything 未运行</sys:String>
+    <sys:String x:Key="Everything.StartGuide">启动向导</sys:String>
+    <sys:String x:Key="Everything.Installing">正在安装 Everything...</sys:String>
+    <sys:String x:Key="Everything.Ready">Everything 已就绪</sys:String>
+    <sys:String x:Key="Everything.Required">需要 Everything</sys:String>
+    <sys:String x:Key="Everything.RequiredTitle">需要安装 Everything</sys:String>
+    <sys:String x:Key="Everything.RequiredSubtitle">文件搜索依赖组件</sys:String>
+    <sys:String x:Key="Everything.RequiredDesc">CleanTools 需要 Everything 搜索引擎</sys:String>
+    <sys:String x:Key="Everything.RequiredInfo">Everything 是一款免费、高效的文件搜索工具，CleanTools 依赖它来快速扫描和定位系统中的垃圾文件。点击下方按钮即可一键安装。</sys:String>
+    <sys:String x:Key="Everything.Feature1">极速文件搜索，秒级响应</sys:String>
+    <sys:String x:Key="Everything.Feature2">完全免费，开机自启</sys:String>
+    <sys:String x:Key="Everything.Feature3">轻量级，资源占用极低</sys:String>
+    <sys:String x:Key="Everything.InstallWait">请稍候，安装完成后将自动继续</sys:String>
+    <sys:String x:Key="Everything.ExitApp">退出程序</sys:String>
+    <sys:String x:Key="Everything.InstallNow">立即安装</sys:String>
+    <sys:String x:Key="Everything.ExecuteAction">执行操作</sys:String>
+    <sys:String x:Key="Everything.Recheck">重新检查</sys:String>
+    <sys:String x:Key="Everything.ViewSetupGuide">查看安装指南</sys:String>
+    <sys:String x:Key="Everything.Initializing">正在初始化</sys:String>
+    <sys:String x:Key="Everything.ServiceStarting">Everything 服务启动中</sys:String>
+    <sys:String x:Key="Everything.PleaseWait">请稍候...</sys:String>
+    <sys:String x:Key="Everything.StartingEverything">正在启动 Everything...</sys:String>
+    <sys:String x:Key="Everything.ScanRequiresService">扫描功能需要 Everything 服务支持</sys:String>
+
+    <!-- 文件类型添加对话框 -->
+    <sys:String x:Key="FileType.AddRule">添加文件识别规则</sys:String>
+    <sys:String x:Key="FileType.CurrentItem">当前项目</sys:String>
+    <sys:String x:Key="FileType.Type">类型</sys:String>
+    <sys:String x:Key="FileType.Size">大小</sys:String>
+    <sys:String x:Key="FileType.Directory">目录</sys:String>
+    <sys:String x:Key="FileType.MatchMethod">匹配方式</sys:String>
+    <sys:String x:Key="FileType.ExactPath">精确路径匹配</sys:String>
+    <sys:String x:Key="FileType.DirName">目录/文件名称匹配</sys:String>
+    <sys:String x:Key="FileType.ParentDir">父目录匹配</sys:String>
+    <sys:String x:Key="FileType.Keyword">关键字匹配</sys:String>
+    <sys:String x:Key="FileType.PathContains">路径包含指定关键字</sys:String>
+    <sys:String x:Key="FileType.Extension">扩展名匹配</sys:String>
+    <sys:String x:Key="FileType.RuleInfo">规则信息</sys:String>
+    <sys:String x:Key="FileType.Category">分类</sys:String>
+    <sys:String x:Key="FileType.DisplayName">显示名称</sys:String>
+    <sys:String x:Key="FileType.Description">描述</sys:String>
+    <sys:String x:Key="FileType.RiskLevel">风险等级</sys:String>
+    <sys:String x:Key="FileType.Priority">优先级</sys:String>
+    <sys:String x:Key="FileType.IncludeSubdir">包含子目录</sys:String>
+    <sys:String x:Key="FileType.SaveRule">保存规则</sys:String>
+    <sys:String x:Key="FileType.Category.Game">游戏</sys:String>
+    <sys:String x:Key="FileType.Category.AppData">应用数据</sys:String>
+    <sys:String x:Key="FileType.Category.Cache">缓存</sys:String>
+    <sys:String x:Key="FileType.Category.Temp">临时文件</sys:String>
+    <sys:String x:Key="FileType.Category.Log">日志</sys:String>
+    <sys:String x:Key="FileType.Category.Backup">备份文件</sys:String>
+    <sys:String x:Key="FileType.Category.System">系统文件</sys:String>
+    <sys:String x:Key="FileType.Category.Config">配置文件</sys:String>
+    <sys:String x:Key="FileType.Category.Media">媒体文件</sys:String>
+    <sys:String x:Key="FileType.Category.Document">文档</sys:String>
+    <sys:String x:Key="FileType.Category.Other">其他</sys:String>
+    <sys:String x:Key="FileType.RiskLevel.Low">Low - 低风险（可安全删除）</sys:String>
+    <sys:String x:Key="FileType.RiskLevel.Medium">Medium - 中风险（建议检查）</sys:String>
+    <sys:String x:Key="FileType.RiskLevel.High">High - 高风险（谨慎删除）</sys:String>
+
+    <!-- 配置对话框 -->
+    <sys:String x:Key="Config.Title">插件配置</sys:String>
+    <sys:String x:Key="Config.CleanOptions">配置清理选项</sys:String>
+    <sys:String x:Key="Config.Selected">已选择</sys:String>
+    <sys:String x:Key="Config.Items">项</sys:String>
+    <sys:String x:Key="Config.EstimatedClean">预计清理</sys:String>
+    <sys:String x:Key="Config.SelectAll">全选</sys:String>
+    <sys:String x:Key="Config.UnselectAll">全不选</sys:String>
+    <sys:String x:Key="Config.ResetDefault">恢复默认</sys:String>
+    <sys:String x:Key="Config.ItemsSelected">项已选择</sys:String>
+    <sys:String x:Key="Config.DeselectAll">取消全选</sys:String>
+    <sys:String x:Key="Config.EffectNextScan">配置将在下次扫描时生效</sys:String>
+    <sys:String x:Key="Config.SaveConfig">保存配置</sys:String>
+    <sys:String x:Key="Config.RiskSafe">安全</sys:String>
+    <sys:String x:Key="Config.RiskWarning">注意</sys:String>
+    <sys:String x:Key="Config.RiskDanger">危险</sys:String>
+
+    <!-- 回收站配置对话框 -->
+    <sys:String x:Key="RecycleBin.ConfigTitle">回收站清理配置</sys:String>
+    <sys:String x:Key="RecycleBin.ConfigDesc">配置回收站清理规则和筛选条件</sys:String>
+    <sys:String x:Key="RecycleBin.DefaultBehavior">默认行为</sys:String>
+    <sys:String x:Key="RecycleBin.CleanAllByDefault">默认清理所有回收站文件（不启用筛选时）</sys:String>
+    <sys:String x:Key="RecycleBin.FilterByType">按文件类型筛选</sys:String>
+    <sys:String x:Key="RecycleBin.Selected">已选</sys:String>
+    <sys:String x:Key="RecycleBin.CustomExtensions">自定义后缀名</sys:String>
+    <sys:String x:Key="RecycleBin.ContainsFilter">包含字符筛选</sys:String>
+    <sys:String x:Key="RecycleBin.ContainsDesc">只清理文件名包含以下字符的文件</sys:String>
+    <sys:String x:Key="RecycleBin.SizeFilter">按文件大小筛选</sys:String>
+    <sys:String x:Key="RecycleBin.MinSize">最小:</sys:String>
+    <sys:String x:Key="RecycleBin.MaxSize">最大:</sys:String>
+    <sys:String x:Key="RecycleBin.SizeUnit">KB (0表示不限制)</sys:String>
+    <sys:String x:Key="RecycleBin.TimeFilter">按删除时间筛选</sys:String>
+    <sys:String x:Key="RecycleBin.DeletedOver">只清理删除超过</sys:String>
+    <sys:String x:Key="RecycleBin.DaysAgo">天的文件</sys:String>
+    <sys:String x:Key="RecycleBin.NoFilterTip">提示: 不启用任何筛选时，将清理回收站中的所有文件</sys:String>
+
+    <!-- 插件回收站 -->
+    <sys:String x:Key="PluginTrash.Title">插件回收站</sys:String>
+    <sys:String x:Key="PluginTrash.DeletedAt">删除时间:</sys:String>
+    <sys:String x:Key="PluginTrash.Source">来源:</sys:String>
+    <sys:String x:Key="PluginTrash.Restore">恢复</sys:String>
+    <sys:String x:Key="PluginTrash.Empty">回收站是空的</sys:String>
+    <sys:String x:Key="PluginTrash.ClearAll">清空回收站</sys:String>
+
+</ResourceDictionary>

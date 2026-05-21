@@ -1,0 +1,77 @@
+{
+  "$schema": "https://cleantools.dev/schemas/plugin.json",
+  
+  "id": "com.yourname.myplugin",
+  "name": "我的清理插件",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "这是我的第一个 CleanTools 清理插件",
+  "website": "https://github.com/yourname/myplugin",
+  "license": "MIT",
+  
+  "source": "Community",
+  "category": "cleaner",
+  "icon": "icon.png",
+  "tags": ["cleaner", "temp", "cache"],
+  
+  "enabled": true,
+  
+  "assembly": {
+    "main": "MyCleanerPlugin.dll",
+    "entryClass": "MyCleanerPlugin.MyCleanerPlugin"
+  },
+  
+  "compatibility": {
+    "minHostVersion": "1.0.0"
+  },
+  
+  "dependencies": [],
+  
+  "permissions": {
+    "filesystem": {
+      "read": true,
+      "write": false,
+      "delete": true,
+      "paths": [
+        "%TEMP%",
+        "%LOCALAPPDATA%\\Temp"
+      ]
+    },
+    "registry": {
+      "read": false,
+      "write": false,
+      "keys": []
+    },
+    "network": {
+      "enabled": false
+    },
+    "system": {
+      "processInfo": false,
+      "serviceControl": false,
+      "environmentVariables": true
+    }
+  },
+  
+  "cleanItems": [
+    {
+      "id": "temp-files",
+      "name": "临时文件",
+      "description": "系统临时文件夹中的文件",
+      "icon": "folder",
+      "enabled": true,
+      "subItems": [
+        {
+          "id": "temp-files-user",
+          "name": "用户临时文件",
+          "path": "%TEMP%",
+          "pattern": "*.*",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  
+  "settings": {
+    "configFile": "config.json"
+  }
+}

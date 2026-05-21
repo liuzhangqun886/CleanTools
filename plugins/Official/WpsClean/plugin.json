@@ -1,0 +1,104 @@
+{
+  "id": "com.cleantools.official.wps",
+  "name": "WPS 专清",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "清理 WPS Office 临时文件和缓存",
+  "license": "MIT",
+  "source": "Official",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "WpsCleanPlugin.dll",
+    "entryClass": "CleanTools.Plugins.Official.WpsClean.WpsCleanPlugin"
+  },
+  "category": "办公软件",
+  "tags": ["wps", "金山", "文档", "缓存"],
+  "icon": "FileDocument",
+  "cleanItems": [
+    {
+      "id": "wps_temp",
+      "name": "WPS 临时文件",
+      "description": "清理 WPS Office 临时文件",
+      "icon": "FileDocument",
+      "enabled": true,
+      "requiresDetection": true,
+      "subItems": [
+        {
+          "id": "wps_backup",
+          "name": "备份文件",
+          "description": "WPS 自动备份文件",
+          "enabled": true,
+          "paths": [
+            "%AppData%\\kingsoft\\office6\\backup"
+          ],
+          "patterns": ["*"]
+        },
+        {
+          "id": "wps_recovery",
+          "name": "恢复文件",
+          "description": "WPS 自动恢复文件",
+          "enabled": true,
+          "paths": [
+            "%LocalAppData%\\Kingsoft\\WPS Cloud Files\\userdata\\qing\\homeroaming"
+          ],
+          "patterns": ["*"]
+        }
+      ]
+    },
+    {
+      "id": "wps_cache",
+      "name": "WPS 缓存",
+      "description": "清理 WPS 缓存文件",
+      "icon": "Cached",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "wps_cache_files",
+          "name": "缓存文件",
+          "description": "WPS 缓存目录",
+          "enabled": true,
+          "paths": [
+            "%LocalAppData%\\Kingsoft\\WPS Office\\cache",
+            "%LocalAppData%\\Kingsoft\\wps\\cache"
+          ],
+          "patterns": ["*"]
+        },
+        {
+          "id": "wps_log",
+          "name": "日志文件",
+          "description": "WPS 日志文件",
+          "enabled": true,
+          "paths": [
+            "%LocalAppData%\\Kingsoft\\WPS Office\\log",
+            "%AppData%\\kingsoft\\office6\\log"
+          ],
+          "patterns": ["*.log"]
+        }
+      ]
+    },
+    {
+      "id": "wps_cloud",
+      "name": "WPS 云文档缓存",
+      "description": "清理 WPS 云文档本地缓存",
+      "icon": "Cloud",
+      "enabled": true,
+      "requiresDetection": true,
+      "subItems": [
+        {
+          "id": "wps_cloud_cache",
+          "name": "云文档缓存",
+          "description": "WPS 云文档本地缓存文件",
+          "enabled": true,
+          "paths": [
+            "%LocalAppData%\\Kingsoft\\WPS Cloud Files"
+          ],
+          "patterns": ["*.tmp", "*.cache"]
+        }
+      ]
+    }
+  ]
+}

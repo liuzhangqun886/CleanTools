@@ -1,0 +1,134 @@
+{
+  "id": "com.cleantools.builtin.windows",
+  "name": "Windows 清理",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "清理 Windows 系统垃圾文件，包括临时文件、日志、缩略图缓存和预读文件",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.Windows.dll",
+    "entryClass": "CleanTools.Plugins.Windows.WindowsCleanerPlugin"
+  },
+  "category": "系统清理",
+  "tags": ["系统清理", "临时文件", "日志", "缓存", "预读"],
+  "icon": "Windows",
+  "cleanItems": [
+    {
+      "id": "temp_files",
+      "name": "临时文件",
+      "description": "清理Windows系统和用户临时文件",
+      "icon": "Delete",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "system_temp",
+          "name": "系统临时文件",
+          "description": "C:\\Windows\\Temp 目录下的临时文件",
+          "enabled": true,
+          "paths": ["%WINDIR%\\Temp"],
+          "estimatedSize": "500MB",
+          "patterns": ["*"]
+        },
+        {
+          "id": "user_temp",
+          "name": "用户临时文件",
+          "description": "当前用户的临时文件夹",
+          "enabled": true,
+          "paths": ["%TEMP%"],
+          "estimatedSize": "1GB",
+          "patterns": ["*"]
+        }
+      ]
+    },
+    {
+      "id": "log_files",
+      "name": "日志文件",
+      "description": "清理Windows系统日志文件",
+      "icon": "FileDocument",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "system_logs",
+          "name": "系统日志",
+          "description": "Windows系统日志目录",
+          "enabled": true,
+          "paths": ["%WINDIR%\\Logs"],
+          "estimatedSize": "100MB",
+          "patterns": ["*.log", "*.etl"]
+        },
+        {
+          "id": "cbs_logs",
+          "name": "CBS日志",
+          "description": "组件服务日志",
+          "enabled": true,
+          "paths": ["%WINDIR%\\Logs\\CBS"],
+          "estimatedSize": "200MB",
+          "patterns": ["*.log"]
+        },
+        {
+          "id": "dism_logs",
+          "name": "DISM日志",
+          "description": "部署映像服务日志",
+          "enabled": true,
+          "paths": ["%WINDIR%\\Logs\\DISM"],
+          "estimatedSize": "50MB",
+          "patterns": ["*.log"]
+        }
+      ]
+    },
+    {
+      "id": "thumbnail_cache",
+      "name": "缩略图缓存",
+      "description": "清理Windows缩略图和图标缓存",
+      "icon": "Image",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "thumbcache",
+          "name": "缩略图缓存",
+          "description": "Windows资源管理器缩略图缓存",
+          "enabled": true,
+          "paths": ["%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer"],
+          "estimatedSize": "500MB",
+          "patterns": ["thumbcache_*.db"]
+        },
+        {
+          "id": "iconcache",
+          "name": "图标缓存",
+          "description": "Windows图标缓存",
+          "enabled": true,
+          "paths": ["%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer"],
+          "estimatedSize": "100MB",
+          "patterns": ["iconcache_*.db"]
+        }
+      ]
+    },
+    {
+      "id": "prefetch_files",
+      "name": "预读文件",
+      "description": "清理Windows预读取文件",
+      "icon": "Flash",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "pf_files",
+          "name": "Prefetch文件",
+          "description": "C:\\Windows\\Prefetch 目录下的预读取文件",
+          "enabled": true,
+          "paths": ["%WINDIR%\\Prefetch"],
+          "estimatedSize": "100MB",
+          "patterns": ["*.pf"]
+        }
+      ]
+    }
+  ]
+}

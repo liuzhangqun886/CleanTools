@@ -1,0 +1,62 @@
+{
+  "id": "com.cleantools.builtin.largefiles",
+  "name": "大文件查找",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "查找系统中的大文件",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.LargeFiles.dll",
+    "entryClass": "CleanTools.Plugins.LargeFiles.LargeFilesPlugin"
+  },
+  "category": "深度扫描",
+  "tags": ["大文件", "深度扫描"],
+  "icon": "FileAlert",
+  "cleanItems": [
+    {
+      "id": "large_files",
+      "name": "大文件",
+      "description": "查找系统中的大文件",
+      "icon": "FileAlert",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "files_100mb",
+          "name": "大于100MB的文件",
+          "description": "查找大于100MB的文件",
+          "enabled": true,
+          "paths": [],
+          "estimatedSize": "100MB",
+          "patterns": ["*"],
+          "risk": "warning"
+        },
+        {
+          "id": "files_500mb",
+          "name": "大于500MB的文件",
+          "description": "查找大于500MB的文件",
+          "enabled": false,
+          "paths": [],
+          "estimatedSize": "500MB",
+          "patterns": ["*"],
+          "risk": "warning"
+        },
+        {
+          "id": "files_1gb",
+          "name": "大于1GB的文件",
+          "description": "查找大于1GB的文件",
+          "enabled": false,
+          "paths": [],
+          "estimatedSize": "1GB",
+          "patterns": ["*"],
+          "risk": "warning"
+        }
+      ]
+    }
+  ]
+}

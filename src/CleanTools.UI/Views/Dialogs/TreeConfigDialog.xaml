@@ -1,0 +1,511 @@
+<Window x:Class="CleanTools.UI.Views.Dialogs.TreeConfigDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:converters="clr-namespace:CleanTools.UI.Converters"
+        Title="{DynamicResource Config.Title}" 
+        Width="900" Height="680"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="Transparent"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        WindowStyle="None"
+        AllowsTransparency="True">
+    
+    <Window.Resources>
+        <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        
+        <!-- 圆形复选框样式 -->
+        <Style x:Key="RoundCheckBox" TargetType="CheckBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border Width="24" Height="24" CornerRadius="12" BorderThickness="2">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                            <Setter Property="Background" Value="#2563EB"/>
+                                            <Setter Property="BorderBrush" Value="#2563EB"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <md:PackIcon Kind="Check" Width="14" Height="14" Foreground="White"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <md:PackIcon.Style>
+                                    <Style TargetType="md:PackIcon">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </md:PackIcon.Style>
+                            </md:PackIcon>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="16" BorderThickness="1" 
+            BorderBrush="{DynamicResource BorderBrush}"
+            Background="{DynamicResource CardBackgroundBrush}">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="0" Opacity="0.3"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- 标题栏 - 渐变背景 -->
+            <Border Grid.Row="0" CornerRadius="16,16,0,0" Padding="24,20" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1E3A8A" Offset="0"/>
+                        <GradientStop Color="#3B82F6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0"
+                                Background="#1E40AF">
+                            <md:PackIcon Kind="Cog" Width="26" Height="26" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <md:PackIcon.Foreground>
+                                    <SolidColorBrush Color="White"/>
+                                </md:PackIcon.Foreground>
+                            </md:PackIcon>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding PluginName}" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="{DynamicResource Config.CleanOptions}" FontSize="13" Foreground="#FFFFFFCC" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <Button Grid.Column="1" Click="CloseButton_Click" Cursor="Hand" Width="36" Height="36">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="CloseBorder" CornerRadius="8" Background="Transparent">
+                                    <md:PackIcon Kind="Close" Width="22" Height="22" Foreground="#FFFFFFCC"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="CloseBorder" Property="Background" Value="#FFFFFF30"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- 统计信息栏 -->
+            <Border Grid.Row="1" Padding="24,14" Background="{DynamicResource PrimaryBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,28,0">
+                            <md:PackIcon Kind="CheckboxMarked" Width="18" Height="18" 
+                                        Foreground="#3B82F6" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13">
+                                <Run Text="已选择 "/><Run Text="{Binding SelectedCount}" Foreground="#3B82F6" FontWeight="SemiBold"/>
+                                <Run Text=" / "/><Run Text="{Binding TotalCount}"/><Run Text=" 项"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <md:PackIcon Kind="Harddisk" Width="18" Height="18" 
+                                        Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13">
+                                <Run Text="预计清理 "/><Run Text="{Binding EstimatedSize}" Foreground="#10B981" FontWeight="SemiBold"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Command="{Binding SelectAllCommand}" Cursor="Hand" Margin="0,0,8,0">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Btn" CornerRadius="8" Padding="12,7" Background="Transparent"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <md:PackIcon Kind="CheckboxMultipleMarked" Width="15" Height="15" 
+                                                        Foreground="#3B82F6" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{DynamicResource Config.SelectAll}" FontSize="12" Foreground="#3B82F6" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Btn" Property="Background" Value="#3B82F610"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Command="{Binding UnselectAllCommand}" Cursor="Hand" Margin="0,0,8,0">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Btn" CornerRadius="8" Padding="12,7" Background="Transparent"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <md:PackIcon Kind="CheckboxMultipleBlankOutline" Width="15" Height="15" 
+                                                        Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{DynamicResource Config.UnselectAll}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Btn" Property="Background" Value="{DynamicResource PrimaryBackgroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Command="{Binding ResetDefaultCommand}" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Btn" CornerRadius="8" Padding="12,7" Background="Transparent"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <md:PackIcon Kind="Restore" Width="15" Height="15" 
+                                                        Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                            <TextBlock Text="{DynamicResource Config.ResetDefault}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Btn" Property="Background" Value="{DynamicResource PrimaryBackgroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 主内容区域 -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- 左侧导航 -->
+                <Border Grid.Column="0" Background="{DynamicResource PrimaryBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10,12">
+                        <ItemsControl ItemsSource="{Binding CleanItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}" Cursor="Hand" Margin="0,2">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="NavItem" CornerRadius="10" Padding="12,10">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="Transparent"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Background" Value="#2563EB"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <md:PackIcon Grid.Column="0" Kind="{Binding Icon}" Width="20" Height="20" 
+                                                                    VerticalAlignment="Center" Margin="0,0,10,0">
+                                                            <md:PackIcon.Style>
+                                                                <Style TargetType="md:PackIcon">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                            <Setter Property="Foreground" Value="White"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </md:PackIcon.Style>
+                                                        </md:PackIcon>
+                                                        <StackPanel Grid.Column="1">
+                                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                <Setter Property="Foreground" Value="White"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <TextBlock FontSize="11" Margin="0,2,0,0">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                <Setter Property="Foreground" Value="#BFDBFE"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                                <Run Text="{Binding EnabledCount, Mode=OneWay}"/><Run Text=" / "/><Run Text="{Binding SubItems.Count, Mode=OneWay}"/><Run Text=" 项"/>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsSelected}" Value="False"/>
+                                                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter TargetName="NavItem" Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                                                    </MultiDataTrigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+                
+                <!-- 右侧内容区域 -->
+                <Grid Grid.Column="1" Background="{DynamicResource CardBackgroundBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- 分类标题和操作 -->
+                    <Border Grid.Row="0" Padding="20,16" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <md:PackIcon Kind="{Binding SelectedCleanItem.Icon}" Width="28" Height="28" 
+                                            Foreground="#3B82F6" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedCleanItem.Name}" FontSize="16" FontWeight="SemiBold"
+                                              Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,2,0,0">
+                                        <Run Text="{Binding SelectedCleanItem.EnabledCount, Mode=OneWay}"/><Run Text=" / "/>
+                                        <Run Text="{Binding SelectedCleanItem.SubItems.Count, Mode=OneWay}"/><Run Text=" 项已选择"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Command="{Binding SelectAllInCategoryCommand}" Cursor="Hand" Margin="0,0,8,0">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Btn" CornerRadius="6" Padding="10,6" Background="Transparent">
+                                                <TextBlock Text="{DynamicResource Config.SelectAll}" FontSize="12" Foreground="#3B82F6"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Btn" Property="Background" Value="#3B82F615"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Button Command="{Binding UnselectAllInCategoryCommand}" Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Btn" CornerRadius="6" Padding="10,6" Background="Transparent">
+                                                <TextBlock Text="{DynamicResource Config.DeselectAll}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Btn" Property="Background" Value="{DynamicResource PrimaryBackgroundBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- 子项列表 -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="16">
+                        <ItemsControl ItemsSource="{Binding SelectedCleanItem.SubItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.ToggleSubItemCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}" Cursor="Hand" Margin="0,0,0,8">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Grid>
+                                                    <!-- 左侧选中指示条 -->
+                                                    <Border x:Name="LeftIndicator" Width="4" HorizontalAlignment="Left" CornerRadius="2"
+                                                            Background="Transparent" Margin="0,4"/>
+                                                    
+                                                    <!-- 主内容卡片 -->
+                                                    <Border x:Name="ItemCard" Margin="8,0,0,0" CornerRadius="10" Padding="14,12"
+                                                            BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                                                            Background="{DynamicResource PrimaryBackgroundBrush}">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            
+                                                            <!-- 复选框 -->
+                                                            <CheckBox Grid.Column="0" IsChecked="{Binding IsEnabled}" 
+                                                                     Style="{StaticResource RoundCheckBox}" VerticalAlignment="Top"
+                                                                     Margin="0,2,12,0" IsHitTestVisible="False"/>
+                                                            
+                                                            <!-- 内容 -->
+                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium"
+                                                                              Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                                    <!-- 风险标签 -->
+                                                                    <Border x:Name="RiskBadge" CornerRadius="4" Padding="6,2" Margin="8,0,0,0"
+                                                                            Visibility="{Binding Risk, Converter={StaticResource NullToVisibilityConverter}}">
+                                                                        <TextBlock x:Name="RiskText" FontSize="10" FontWeight="Medium"/>
+                                                                    </Border>
+                                                                </StackPanel>
+                                                                <TextBlock Text="{Binding Description}" FontSize="11" TextWrapping="Wrap"
+                                                                          Foreground="{DynamicResource SecondaryTextBrush}" MaxWidth="400"/>
+                                                            </StackPanel>
+                                                            
+                                                            <!-- 大小标签 -->
+                                                            <Border Grid.Column="2" CornerRadius="6" Padding="8,4" VerticalAlignment="Center"
+                                                                    Background="{DynamicResource PrimaryBackgroundBrush}"
+                                                                    Visibility="{Binding EstimatedSize, Converter={StaticResource NullToVisibilityConverter}}">
+                                                                <TextBlock Text="{Binding EstimatedSize}" FontSize="11" 
+                                                                          Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                                            </Border>
+                                                        </Grid>
+                                                    </Border>
+                                                </Grid>
+                                                <ControlTemplate.Triggers>
+                                                    <!-- 选中状态 -->
+                                                    <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                                                        <Setter TargetName="LeftIndicator" Property="Background" Value="#3B82F6"/>
+                                                        <Setter TargetName="ItemCard" Property="Background" Value="#3B82F608"/>
+                                                        <Setter TargetName="ItemCard" Property="BorderBrush" Value="#3B82F640"/>
+                                                    </DataTrigger>
+                                                    <!-- 悬停状态 -->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ItemCard" Property="BorderBrush" Value="#3B82F680"/>
+                                                    </Trigger>
+                                                    <!-- 风险标签样式 -->
+                                                    <DataTrigger Binding="{Binding Risk}" Value="safe">
+                                                        <Setter TargetName="RiskBadge" Property="Background" Value="#10B98120"/>
+                                                        <Setter TargetName="RiskText" Property="Foreground" Value="#10B981"/>
+                                                        <Setter TargetName="RiskText" Property="Text" Value="{DynamicResource Config.RiskSafe}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Risk}" Value="warning">
+                                                        <Setter TargetName="RiskBadge" Property="Background" Value="#F59E0B20"/>
+                                                        <Setter TargetName="RiskText" Property="Foreground" Value="#F59E0B"/>
+                                                        <Setter TargetName="RiskText" Property="Text" Value="{DynamicResource Config.RiskWarning}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Risk}" Value="danger">
+                                                        <Setter TargetName="RiskBadge" Property="Background" Value="#EF444420"/>
+                                                        <Setter TargetName="RiskText" Property="Foreground" Value="#EF4444"/>
+                                                        <Setter TargetName="RiskText" Property="Text" Value="{DynamicResource Config.RiskDanger}"/>
+                                                    </DataTrigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+            
+            <!-- 底部操作栏 -->
+            <Border Grid.Row="3" Padding="20,14" Background="{DynamicResource PrimaryBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="0,0,16,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <md:PackIcon Kind="InformationOutline" Width="16" Height="16" 
+                                    Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="{DynamicResource Config.EffectNextScan}" FontSize="12"
+                                  Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Click="CancelButton_Click" Cursor="Hand" Margin="0,0,10,0">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Btn" CornerRadius="8" Padding="20,10" 
+                                            Background="{DynamicResource CardBackgroundBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <TextBlock Text="{DynamicResource App.Cancel}" FontSize="13" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Btn" Property="Background" Value="{DynamicResource PrimaryBackgroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button Click="SaveButton_Click" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Btn" CornerRadius="8" Padding="20,10" Background="#2563EB">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#2563EB" BlurRadius="16" ShadowDepth="0" Opacity="0.3"/>
+                                        </Border.Effect>
+                                        <TextBlock Text="{DynamicResource Config.SaveConfig}" FontSize="13" Foreground="White" FontWeight="Medium"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Btn" Property="Background" Value="#1D4ED8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

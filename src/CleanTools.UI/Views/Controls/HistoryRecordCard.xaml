@@ -1,0 +1,241 @@
+<UserControl x:Class="CleanTools.UI.Views.Controls.HistoryRecordCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    
+    <Border Background="{DynamicResource CardBackgroundBrush}"
+            CornerRadius="16"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1">
+        
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect Color="#000000" BlurRadius="16" ShadowDepth="0" Opacity="0.08"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- 折叠标题 -->
+            <Button Grid.Row="0" Command="{Binding ToggleExpandCommand}" Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" Padding="20,16">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background">
+                                                <Setter.Value>
+                                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                                        <GradientStop Color="{DynamicResource HoverBackgroundColor}" Offset="0"/>
+                                                        <GradientStop Color="Transparent" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- 图标 -->
+                    <Border Grid.Column="0" Width="48" Height="48" CornerRadius="12" Margin="0,0,16,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{Binding GradientStartColor}" Offset="0"/>
+                                <GradientStop Color="{Binding GradientEndColor}" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect Color="{Binding GradientStartColor}" BlurRadius="10" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <Path Width="24" Height="24" Stretch="Uniform" 
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Data="{Binding IconPath}" Fill="White"/>
+                    </Border>
+                    
+                    <!-- 标题和信息 -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border CornerRadius="4" Padding="6,2" Margin="0,0,8,0"
+                                    Background="{Binding BadgeBackground}">
+                                <TextBlock FontSize="11" Foreground="{Binding BadgeForeground}">
+                                    <Run Text="{Binding RecordCount, Mode=OneWay}"/>
+                                    <Run Text="条记录"/>
+                                </TextBlock>
+                            </Border>
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}" VerticalAlignment="Center">
+                                <Run Text="·"/>
+                            </TextBlock>
+                            <TextBlock FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" 
+                                       Margin="8,0,0,0" VerticalAlignment="Center">
+                                <Run Text="最近："/>
+                                <Run Text="{Binding LatestDate, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- 展开/折叠图标 -->
+                    <Path Grid.Column="2" Width="20" Height="20" Stretch="Uniform" 
+                          VerticalAlignment="Center"
+                          Data="{Binding ExpandIconPath}"
+                          Fill="{DynamicResource TertiaryTextBrush}"/>
+                </Grid>
+            </Button>
+            
+            <!-- 展开内容 - 时间线 -->
+            <Border Grid.Row="1" Visibility="{Binding IsExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{DynamicResource HoverBackgroundColor}" Offset="0"/>
+                        <GradientStop Color="{DynamicResource CardBackgroundColor}" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                
+                <Grid Margin="20,16">
+                    <!-- 时间线竖线 -->
+                    <Border Width="2" HorizontalAlignment="Left" Margin="23,16,0,16" Opacity="0.2">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="{Binding GradientStartColor}" Offset="0"/>
+                                <GradientStop Color="{Binding GradientEndColor}" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    
+                    <!-- 记录列表 -->
+                    <ItemsControl ItemsSource="{Binding Records}" Margin="0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- 时间线圆点 -->
+                                    <Border Grid.Column="0" Width="16" Height="16" CornerRadius="8" 
+                                            HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,8,0,0"
+                                            BorderBrush="{DynamicResource CardBackgroundBrush}" BorderThickness="3">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="{Binding DataContext.GradientStartColor, RelativeSource={RelativeSource AncestorType=UserControl}}" Offset="0"/>
+                                                <GradientStop Color="{Binding DataContext.GradientEndColor, RelativeSource={RelativeSource AncestorType=UserControl}}" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    
+                                    <!-- 记录卡片 -->
+                                    <Border Grid.Column="1" Background="{DynamicResource CardBackgroundBrush}" 
+                                            CornerRadius="12" Padding="16"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}"/>
+                                                        <Setter Property="Effect">
+                                                            <Setter.Value>
+                                                                <DropShadowEffect Color="#000000" BlurRadius="8" ShadowDepth="0" Opacity="0.05"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            
+                                            <!-- 时间和状态 -->
+                                            <Grid Grid.Row="0" Margin="0,0,0,8">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                    <Path Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center"
+                                                          Data="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z" 
+                                                          Fill="{DynamicResource TertiaryTextBrush}"/>
+                                                    <TextBlock Text="{Binding Time}" FontSize="11" Margin="6,0,0,0"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                
+                                                <Border HorizontalAlignment="Right" CornerRadius="6" Padding="8,3"
+                                                        Background="{Binding StatusBackground}"
+                                                        BorderBrush="{Binding StatusBorder}" BorderThickness="1">
+                                                    <TextBlock Text="{Binding StatusText}" FontSize="10"
+                                                               Foreground="{Binding StatusForeground}"/>
+                                                </Border>
+                                            </Grid>
+                                            
+                                            <!-- 操作标题 -->
+                                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6">
+                                                <Ellipse Width="5" Height="5" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                    <Ellipse.Fill>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="{Binding DataContext.GradientStartColor, RelativeSource={RelativeSource AncestorType=UserControl}}" Offset="0"/>
+                                                            <GradientStop Color="{Binding DataContext.GradientEndColor, RelativeSource={RelativeSource AncestorType=UserControl}}" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                                <TextBlock Text="{Binding Action}" FontSize="13" FontWeight="Medium"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                            </StackPanel>
+                                            
+                                            <!-- 详情 -->
+                                            <TextBlock Grid.Row="2" Text="{Binding Details}" FontSize="12"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                       TextWrapping="Wrap" Margin="13,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

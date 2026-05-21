@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CleanTools.Plugins.Community.ExamplePlugin</RootNamespace>
+    <AssemblyName>ExamplePlugin</AssemblyName>
+    <!-- CA1031: 插件需要捕获宽泛异常保持稳定; CA1062: 参数验证由基类处理 -->
+    <NoWarn>$(NoWarn);CA1031;CA1062</NoWarn>
+
+    <!-- 插件元数据 -->
+    <Version>1.0.0</Version>
+    <Authors>Your Name</Authors>
+    <Description>示例社区插件 - 用于演示如何创建 CleanTools 插件</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 引用 CleanTools SDK -->
+    <ProjectReference Include="..\..\..\src\CleanTools.SDK\CleanTools.SDK.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 复制 plugin.json 到输出目录 -->
+    <None Update="plugin.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

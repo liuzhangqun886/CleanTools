@@ -1,0 +1,21 @@
+{
+  "id": "com.cleantools.builtin.uninstaller",
+  "name": "软件残留清理",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "扫描并清理已删除软件留下的孤立注册表条目（安装目录或卸载程序已不存在）",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.Uninstaller.dll",
+    "entryClass": "CleanTools.Plugins.Uninstaller.UninstallerPlugin"
+  },
+  "category": "系统优化",
+  "tags": ["软件残留", "卸载", "注册表", "系统优化"],
+  "icon": "PackageVariantRemove",
+  "permissions": ["registry.read", "registry.write"]
+}

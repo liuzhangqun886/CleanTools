@@ -1,0 +1,159 @@
+<Page x:Class="CleanTools.UI.Views.Pages.AboutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="{DynamicResource About.Title}"
+      Background="{DynamicResource AboutContentBackgroundBrush}">
+
+    <!-- 整体垂直居中布局 -->
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40">
+
+            <!-- 主卡片 -->
+            <Border CornerRadius="20" MinWidth="500"
+                    Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="30" ShadowDepth="0" Opacity="0.1"/>
+                </Border.Effect>
+
+                <Grid>
+                    <!-- 主内容区 -->
+                    <StackPanel HorizontalAlignment="Center" Margin="60,50,60,50">
+                        <!-- Logo -->
+                        <Border Width="80" Height="80" CornerRadius="20" HorizontalAlignment="Center">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#3B82F6" Offset="0"/>
+                                    <GradientStop Color="#2563EB" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#3B82F6" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                            </Border.Effect>
+                            <TextBlock Text="CT" FontSize="28" FontWeight="Bold" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <!-- 软件名称 -->
+                        <TextBlock Text="CleanTools Pro" FontSize="32" FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}"
+                                   HorizontalAlignment="Center" Margin="0,24,0,0"/>
+
+                        <!-- 操作按钮 - 居中 -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                            <Button Padding="20,10" Margin="0,0,12,0" Cursor="Hand">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+                                        <Setter Property="BorderThickness" Value="1"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                                <TextBlock Text="{DynamicResource About.CheckUpdate}"/>
+                            </Button>
+
+                            <Button Padding="20,10" Cursor="Hand" IsEnabled="False">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="#3B82F6"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="FontWeight" Value="Medium"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                                            CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                        <Border.Effect>
+                                                            <DropShadowEffect Color="#3B82F6" BlurRadius="12" ShadowDepth="0" Opacity="0.3"/>
+                                                        </Border.Effect>
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#2563EB"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled" Value="False">
+                                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#9CA3AF"/>
+                                                            <Setter TargetName="ButtonBorder" Property="Effect">
+                                                                <Setter.Value>
+                                                                    <DropShadowEffect Color="#000000" BlurRadius="8" ShadowDepth="0" Opacity="0.1"/>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{DynamicResource About.ReleaseUrl}"/>
+                                    <md:PackIcon Kind="ChevronRight" Width="18" Height="18" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 版本信息 - 底部居中 -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16">
+                        <Border Background="#3B82F6" CornerRadius="4" Padding="8,3">
+                            <TextBlock Text="v2.5.0" FontSize="11" Foreground="White" FontWeight="Medium"/>
+                        </Border>
+                        <TextBlock Text="Build 20241207" FontSize="11"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 第三方组件声明 -->
+            <Border Margin="0,24,0,0" Padding="24,16" CornerRadius="12" MinWidth="500"
+                    HorizontalAlignment="Center"
+                    Background="{DynamicResource HoverBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource About.ThirdPartyComponents}" FontSize="14" FontWeight="Medium"
+                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <md:PackIcon Kind="Magnify" Width="20" Height="20"
+                                     Foreground="#F59E0B" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Everything" FontSize="14" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text="{DynamicResource About.EverythingDesc}" FontSize="14" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text=" | " FontSize="14" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock FontSize="14">
+                                <Hyperlink NavigateUri="https://www.voidtools.com/"
+                                           Foreground="#3B82F6" TextDecorations="None">
+                                    voidtools.com
+                                </Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </Grid>
+</Page>

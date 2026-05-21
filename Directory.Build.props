@@ -1,0 +1,41 @@
+<Project>
+  <PropertyGroup>
+    <!-- Language and Framework -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TargetFramework>net8.0</TargetFramework>
+    
+    <!-- Project Information -->
+    <Version>1.0.0</Version>
+    <Authors>CleanTools Team</Authors>
+    <Company>CleanTools</Company>
+    <Product>CleanTools</Product>
+    <Copyright>Copyright © 2025 CleanTools Team</Copyright>
+    <Description>Windows 清理工具 - 基于 Everything SDK 的高性能系统清理解决方案</Description>
+    
+    <!-- Build Configuration -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <!-- 抑制 dotnet clean 时的"正在删除文件"警告 -->
+    <CleanWarnOnIncrementalClean>false</CleanWarnOnIncrementalClean>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+</Project>

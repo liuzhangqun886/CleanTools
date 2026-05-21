@@ -1,0 +1,187 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- 亮色主题色彩定义 -->
+    
+    <!-- 主要背景色 -->
+    <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#F5F7FA"/>
+    <Color x:Key="PrimaryBackgroundColor">#F5F7FA</Color>
+    
+    <!-- 卡片背景色 -->
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF"/>
+    <Color x:Key="CardBackgroundColor">#FFFFFF</Color>
+    
+    <!-- 选中背景色 -->
+    <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="#E3F2FD"/>
+    <Color x:Key="SelectedBackgroundColor">#E3F2FD</Color>
+    
+    <!-- 悬停背景色 -->
+    <SolidColorBrush x:Key="HoverBackgroundBrush" Color="#F5F5F5"/>
+    <Color x:Key="HoverBackgroundColor">#F5F5F5</Color>
+    
+    <!-- 主色调 -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#2196F3"/>
+    <Color x:Key="PrimaryColor">#2196F3</Color>
+    
+    <!-- 成功色 -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#16A34A"/>
+    <Color x:Key="SuccessColor">#16A34A</Color>
+    <SolidColorBrush x:Key="SuccessBackgroundBrush" Color="#DCFCE7"/>
+    
+    <!-- 警告色 -->
+    <SolidColorBrush x:Key="WarningBrush" Color="#FF9800"/>
+    <Color x:Key="WarningColor">#FF9800</Color>
+    
+    <!-- 错误色 -->
+    <SolidColorBrush x:Key="ErrorBrush" Color="#F44336"/>
+    <Color x:Key="ErrorColor">#F44336</Color>
+    
+    <!-- 文字颜色 -->
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#212121"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#757575"/>
+    <SolidColorBrush x:Key="TertiaryTextBrush" Color="#9CA3AF"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#BDBDBD"/>
+    <Color x:Key="PrimaryTextColor">#212121</Color>
+    <Color x:Key="SecondaryTextColor">#757575</Color>
+    
+    <!-- 边框颜色 -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="HoverBorderBrush" Color="#D1D5DB"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#E8E8E8"/>
+    <Color x:Key="BorderColor">#E0E0E0</Color>
+    
+    <!-- 标题栏颜色 -->
+    <SolidColorBrush x:Key="TitleBarBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TitleBarHoverBrush" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="TitleBarCloseHoverBrush" Color="#E81123"/>
+    
+    <!-- 侧边栏颜色 -->
+    <SolidColorBrush x:Key="SidebarBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SidebarItemHoverBrush" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SidebarItemSelectedBrush" Color="#E3F2FD"/>
+    
+    <!-- 别名资源 -->
+    <SolidColorBrush x:Key="HoverBackground" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SelectedBackground" Color="#E3F2FD"/>
+    
+    <!-- 插件状态颜色 -->
+    <SolidColorBrush x:Key="PluginEnabledBrush" Color="#4CAF50"/>
+    <SolidColorBrush x:Key="PluginDisabledBrush" Color="#E0E0E0"/>
+    
+    <!-- 扫描页面颜色 -->
+    <SolidColorBrush x:Key="CategoryCardBackgroundBrush" Color="#FEFEFE"/>
+    <SolidColorBrush x:Key="CategoryHeaderBackgroundBrush" Color="#EBEDEF"/>
+    <SolidColorBrush x:Key="ModuleSelectedBackgroundBrush" Color="#E3F2FD"/>
+    <SolidColorBrush x:Key="ModuleSelectedTextBrush" Color="#1976D2"/>
+    
+    <!-- 扫描页面渐变背景颜色 (浅蓝色上下渐变) -->
+    <Color x:Key="ScanPageGradientTop">#EBF5FF</Color>
+    <Color x:Key="ScanPageGradientBottom">#DBEAFE</Color>
+    
+    <!-- 帮助页面卡片渐变颜色 (浅色主题) -->
+    <Color x:Key="HelpCardOrangeStart">#FEF3C7</Color>
+    <Color x:Key="HelpCardOrangeEnd">#FFFBEB</Color>
+    <Color x:Key="HelpCardGreenStart">#DCFCE7</Color>
+    <Color x:Key="HelpCardGreenEnd">#F0FDF4</Color>
+    <Color x:Key="HelpCardPurpleStart">#F3E8FF</Color>
+    <Color x:Key="HelpCardPurpleEnd">#FAF5FF</Color>
+    <Color x:Key="HelpCardBlueStart">#DBEAFE</Color>
+    <Color x:Key="HelpCardBlueEnd">#EFF6FF</Color>
+    <SolidColorBrush x:Key="HelpCardTitleBrush" Color="#1F2937"/>
+    
+    <!-- 关于页面颜色 (浅色主题) -->
+    <Color x:Key="AboutAvatarStart">#BFDBFE</Color>
+    <Color x:Key="AboutAvatarEnd">#DBEAFE</Color>
+    <SolidColorBrush x:Key="AboutAvatarBorderBrush" Color="#93C5FD"/>
+    <SolidColorBrush x:Key="AboutAvatarIconBrush" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="AboutInfoCardLabelBrush" Color="#6B7280"/>
+    <SolidColorBrush x:Key="AboutInfoCardValueBrush" Color="#1F2937"/>
+    <SolidColorBrush x:Key="AboutSocialIconBrush" Color="#6B7280"/>
+    <SolidColorBrush x:Key="AboutSocialHoverBrush" Color="#DBEAFE"/>
+    <SolidColorBrush x:Key="AboutFooterTextBrush" Color="#9CA3AF"/>
+    
+    <!-- 关于页面渐变画刷 (浅色主题) - 使用更鲜明的浅色渐变 -->
+    <LinearGradientBrush x:Key="AboutAvatarGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#BFDBFE" Offset="0"/>
+        <GradientStop Color="#DBEAFE" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AboutBlueCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#BFDBFE" Offset="0"/>
+        <GradientStop Color="#DBEAFE" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AboutGreenCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#BBF7D0" Offset="0"/>
+        <GradientStop Color="#DCFCE7" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="AboutPurpleCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#DDD6FE" Offset="0"/>
+        <GradientStop Color="#EDE9FE" Offset="1"/>
+    </LinearGradientBrush>
+    
+    <!-- 关于页面顶部渐变 (浅色主题) -->
+    <LinearGradientBrush x:Key="AboutHeaderGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#60A5FA" Offset="0"/>
+        <GradientStop Color="#818CF8" Offset="1"/>
+    </LinearGradientBrush>
+    
+    <!-- 关于页面内容区背景 (浅色主题) -->
+    <SolidColorBrush x:Key="AboutContentBackgroundBrush" Color="#F8FAFC"/>
+    
+    <!-- 页面背景色 -->
+    <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F3F4F6"/>
+    
+    <!-- 清理页面统计卡片渐变 (浅色主题) -->
+    <Color x:Key="CleanStatsCardStart">#EBF5FF</Color>
+    <Color x:Key="CleanStatsCardEnd">#F0FDF4</Color>
+    
+    <!-- 三方插件页面统计卡片渐变 (浅色主题 - 保持鲜艳) -->
+    <LinearGradientBrush x:Key="ThirdPartyBlueCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3B82F6" Offset="0"/>
+        <GradientStop Color="#2563EB" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ThirdPartyGreenCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#22C55E" Offset="0"/>
+        <GradientStop Color="#16A34A" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ThirdPartyPurpleCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#A855F7" Offset="0"/>
+        <GradientStop Color="#9333EA" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ThirdPartyOrangeCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F97316" Offset="0"/>
+        <GradientStop Color="#EA580C" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="ThirdPartyBlueIconBgBrush" Color="#1A5A9E"/>
+    <SolidColorBrush x:Key="ThirdPartyGreenIconBgBrush" Color="#0F7A3D"/>
+    <SolidColorBrush x:Key="ThirdPartyPurpleIconBgBrush" Color="#7C3AED"/>
+    <SolidColorBrush x:Key="ThirdPartyOrangeIconBgBrush" Color="#C2410C"/>
+    <Color x:Key="ThirdPartyBlueGlow">#3B82F6</Color>
+    <Color x:Key="ThirdPartyGreenGlow">#22C55E</Color>
+    <Color x:Key="ThirdPartyPurpleGlow">#A855F7</Color>
+    <Color x:Key="ThirdPartyOrangeGlow">#F97316</Color>
+    
+    <!-- 安装插件按钮 (浅色主题 - 鲜艳) -->
+    <Color x:Key="InstallButtonStart">#3B82F6</Color>
+    <Color x:Key="InstallButtonEnd">#2563EB</Color>
+    <Color x:Key="InstallButtonHoverStart">#2563EB</Color>
+    <Color x:Key="InstallButtonHoverEnd">#1D4ED8</Color>
+    
+    <!-- 数据库更新状态颜色 (浅色主题 - 淡橙色) -->
+    <SolidColorBrush x:Key="DatabaseUpdatingBackgroundBrush" Color="#FFF7ED"/>
+    <SolidColorBrush x:Key="DatabaseUpdatingBorderBrush" Color="#FDBA74"/>
+    <SolidColorBrush x:Key="DatabaseUpdatingForegroundBrush" Color="#EA580C"/>
+    
+    <!-- 风险等级筛选选中状态 (浅色主题 - 浅蓝色) -->
+    <SolidColorBrush x:Key="RiskFilterSelectedBrush" Color="#DBEAFE"/>
+    <SolidColorBrush x:Key="RiskFilterSelectedHoverBrush" Color="#BFDBFE"/>
+    <SolidColorBrush x:Key="RiskFilterSelectedTextBrush" Color="#1D4ED8"/>
+    
+    <!-- 开关颜色 (浅色主题) -->
+    <SolidColorBrush x:Key="ToggleSwitchTrackBrush" Color="#D1D5DB"/>
+    <SolidColorBrush x:Key="ToggleSwitchThumbBrush" Color="White"/>
+    <SolidColorBrush x:Key="ToggleSwitchOnTrackBrush" Color="#22C55E"/>
+    <SolidColorBrush x:Key="ToggleSwitchOnThumbBrush" Color="White"/>
+    
+</ResourceDictionary>

@@ -1,0 +1,1437 @@
+{
+  "id": "com.cleantools.builtin.browser",
+  "name": "浏览器清理",
+  "version": "2.2.0",
+  "author": "CleanTools Team",
+  "description": "清理主流浏览器的缓存、Cookie等数据，支持Chrome、Edge、Firefox、360、QQ、Opera、Brave、Vivaldi、Arc、Yandex等11款浏览器",
+  "license": "MIT",
+  "source": "BuiltIn",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "CleanTools.Plugin.Browser.dll",
+    "entryClass": "CleanTools.Plugins.Browser.BrowserCleanerPlugin"
+  },
+  "category": "浏览器清理",
+  "tags": ["浏览器", "chrome", "edge", "firefox", "360", "qq", "opera", "brave", "vivaldi", "arc", "yandex", "缓存"],
+  "icon": "Browser",
+  "cleanItems": [
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "description": "清理Chrome浏览器数据",
+      "icon": "GoogleChrome",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "chrome_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Cache",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "500MB"
+        },
+        {
+          "id": "chrome_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\ShaderCache",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\GrShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "chrome_media_cache",
+          "name": "媒体缓存",
+          "description": "视频和音频缓存文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Media Cache"
+          ],
+          "estimatedSize": "200MB"
+        },
+        {
+          "id": "chrome_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图和网站缩略图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Thumbnails",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Top Sites",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Top Sites-journal"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "chrome_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Crashpad",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\CrashpadMetrics-active.pma"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "chrome_logs",
+          "name": "日志文件",
+          "description": "浏览器运行日志",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\chrome_debug.log",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\LOG",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\LOG.old"
+          ],
+          "estimatedSize": "10MB"
+        },
+        {
+          "id": "chrome_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据（清理后需重新登录）",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "10MB"
+        },
+        {
+          "id": "chrome_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\History",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\History-journal",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Visited Links"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "chrome_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态（清理后丢失未保存的标签）",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Sessions",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Current Session",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Current Tabs",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Last Session",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Last Tabs"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "chrome_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据（部分网站设置可能丢失）",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "chrome_indexeddb",
+          "name": "IndexedDB",
+          "description": "网站数据库（PWA应用数据可能丢失）",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\IndexedDB"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "chrome_service_worker",
+          "name": "Service Worker",
+          "description": "PWA和离线应用缓存",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Service Worker"
+          ],
+          "estimatedSize": "200MB"
+        },
+        {
+          "id": "chrome_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据（地址、信用卡等）",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Web Data",
+            "%LocalAppData%\\Google\\Chrome\\User Data\\Default\\Web Data-journal"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "description": "清理Edge浏览器数据",
+      "icon": "MicrosoftEdge",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "edge_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Cache",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "300MB"
+        },
+        {
+          "id": "edge_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\ShaderCache",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\GrShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "edge_media_cache",
+          "name": "媒体缓存",
+          "description": "视频和音频缓存文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Media Cache"
+          ],
+          "estimatedSize": "200MB"
+        },
+        {
+          "id": "edge_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图和网站缩略图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Thumbnails",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Top Sites",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Top Sites-journal"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "edge_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "edge_logs",
+          "name": "日志文件",
+          "description": "浏览器运行日志",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\edge_debug.log",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\LOG",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\LOG.old"
+          ],
+          "estimatedSize": "10MB"
+        },
+        {
+          "id": "edge_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据（清理后需重新登录）",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "8MB"
+        },
+        {
+          "id": "edge_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\History",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\History-journal",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Visited Links"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "edge_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Sessions",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Current Session",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Current Tabs",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Last Session",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Last Tabs"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "edge_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "edge_indexeddb",
+          "name": "IndexedDB",
+          "description": "网站数据库",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\IndexedDB"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "edge_service_worker",
+          "name": "Service Worker",
+          "description": "PWA和离线应用缓存",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Service Worker"
+          ],
+          "estimatedSize": "200MB"
+        },
+        {
+          "id": "edge_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Web Data",
+            "%LocalAppData%\\Microsoft\\Edge\\User Data\\Default\\Web Data-journal"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "description": "清理Firefox浏览器数据",
+      "icon": "Firefox",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Firefox",
+      "subItems": [
+        {
+          "id": "firefox_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\cache2"
+          ],
+          "estimatedSize": "300MB"
+        },
+        {
+          "id": "firefox_startup_cache",
+          "name": "启动缓存",
+          "description": "浏览器启动加速缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\startupCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "firefox_thumbnails",
+          "name": "缩略图",
+          "description": "网站缩略图缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\thumbnails"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "firefox_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Crash Reports"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "firefox_logs",
+          "name": "日志文件",
+          "description": "浏览器运行日志",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\*.log"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "firefox_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据（清理后需重新登录）",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\cookies.sqlite",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\cookies.sqlite-wal",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\cookies.sqlite-shm"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "firefox_history",
+          "name": "历史记录",
+          "description": "浏览历史、书签和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "warning": "此文件也包含书签数据，清理前请先导出书签",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\places.sqlite",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\places.sqlite-wal",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\places.sqlite-shm"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "firefox_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\sessionstore.jsonlz4",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\sessionstore-backups"
+          ],
+          "estimatedSize": "10MB"
+        },
+        {
+          "id": "firefox_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\webappsstore.sqlite",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\webappsstore.sqlite-wal",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\webappsstore.sqlite-shm"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "firefox_indexeddb",
+          "name": "IndexedDB",
+          "description": "网站数据库",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\storage\\default"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "firefox_service_worker",
+          "name": "Service Worker",
+          "description": "PWA和离线应用缓存",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\storage\\permanent"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "firefox_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\formhistory.sqlite",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\formhistory.sqlite-wal",
+            "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\formhistory.sqlite-shm"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "360chrome",
+      "name": "360安全浏览器",
+      "description": "清理360安全浏览器数据",
+      "icon": "360Browser",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "360chrome_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Cache",
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "400MB"
+        },
+        {
+          "id": "360chrome_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "360chrome_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "360chrome_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "360chrome_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "8MB"
+        },
+        {
+          "id": "360chrome_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\History",
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "360chrome_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "360chrome_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "360chrome_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\360Chrome\\Chrome\\User Data\\Default\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "qqbrowser",
+      "name": "QQ浏览器",
+      "description": "清理QQ浏览器数据",
+      "icon": "QQBrowser",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "qqbrowser_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Cache",
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "350MB"
+        },
+        {
+          "id": "qqbrowser_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "qqbrowser_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "qqbrowser_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "qqbrowser_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "6MB"
+        },
+        {
+          "id": "qqbrowser_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\History",
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "qqbrowser_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "qqbrowser_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "qqbrowser_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\Tencent\\QQBrowser\\User Data\\Default\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "opera",
+      "name": "Opera",
+      "description": "清理Opera浏览器数据",
+      "icon": "Opera",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "opera_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Cache",
+            "%AppData%\\Opera Software\\Opera Stable\\Code Cache",
+            "%AppData%\\Opera Software\\Opera Stable\\GPUCache"
+          ],
+          "estimatedSize": "300MB"
+        },
+        {
+          "id": "opera_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "opera_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "opera_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "opera_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Cookies",
+            "%AppData%\\Opera Software\\Opera Stable\\Cookies-journal"
+          ],
+          "estimatedSize": "8MB"
+        },
+        {
+          "id": "opera_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\History",
+            "%AppData%\\Opera Software\\Opera Stable\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "opera_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "opera_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "opera_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera Stable\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "operagx",
+      "name": "Opera GX",
+      "description": "清理Opera GX游戏浏览器数据",
+      "icon": "OperaGX",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "operagx_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Cache",
+            "%AppData%\\Opera Software\\Opera GX Stable\\Code Cache",
+            "%AppData%\\Opera Software\\Opera GX Stable\\GPUCache"
+          ],
+          "estimatedSize": "400MB"
+        },
+        {
+          "id": "operagx_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "operagx_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "operagx_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "operagx_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Cookies",
+            "%AppData%\\Opera Software\\Opera GX Stable\\Cookies-journal"
+          ],
+          "estimatedSize": "10MB"
+        },
+        {
+          "id": "operagx_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\History",
+            "%AppData%\\Opera Software\\Opera GX Stable\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "operagx_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "operagx_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "operagx_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%AppData%\\Opera Software\\Opera GX Stable\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "description": "清理Brave隐私浏览器数据",
+      "icon": "Brave",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "brave_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache",
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "350MB"
+        },
+        {
+          "id": "brave_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "brave_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "brave_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "brave_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "6MB"
+        },
+        {
+          "id": "brave_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\History",
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "brave_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "brave_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "brave_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "description": "清理Vivaldi浏览器数据",
+      "icon": "Vivaldi",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "vivaldi_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Cache",
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "300MB"
+        },
+        {
+          "id": "vivaldi_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "vivaldi_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "vivaldi_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "vivaldi_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "6MB"
+        },
+        {
+          "id": "vivaldi_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\History",
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "vivaldi_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "vivaldi_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "vivaldi_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\Vivaldi\\User Data\\Default\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Arc",
+      "description": "清理Arc浏览器数据",
+      "icon": "Arc",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "arc_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\Cache",
+            "%LocalAppData%\\Arc\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\Arc\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "250MB"
+        },
+        {
+          "id": "arc_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "arc_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "arc_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "arc_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\Arc\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "arc_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\History",
+            "%LocalAppData%\\Arc\\User Data\\Default\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "arc_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "arc_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "arc_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\Arc\\User Data\\Default\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    },
+    {
+      "id": "yandex",
+      "name": "Yandex Browser",
+      "description": "清理Yandex浏览器数据",
+      "icon": "Yandex",
+      "enabled": true,
+      "requiresDetection": true,
+      "engine": "Chromium",
+      "subItems": [
+        {
+          "id": "yandex_cache",
+          "name": "缓存文件",
+          "description": "浏览器缓存的网页资源",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Cache",
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Code Cache",
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\GPUCache"
+          ],
+          "estimatedSize": "300MB"
+        },
+        {
+          "id": "yandex_shader_cache",
+          "name": "着色器缓存",
+          "description": "GPU着色器编译缓存",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\ShaderCache"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "yandex_thumbnails",
+          "name": "缩略图",
+          "description": "标签页预览图",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Thumbnails"
+          ],
+          "estimatedSize": "30MB"
+        },
+        {
+          "id": "yandex_crash_reports",
+          "name": "崩溃报告",
+          "description": "浏览器崩溃转储文件",
+          "enabled": true,
+          "riskLevel": "low",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Crashpad"
+          ],
+          "estimatedSize": "100MB"
+        },
+        {
+          "id": "yandex_cookies",
+          "name": "Cookie",
+          "description": "网站Cookie数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Cookies",
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Cookies-journal"
+          ],
+          "estimatedSize": "6MB"
+        },
+        {
+          "id": "yandex_history",
+          "name": "历史记录",
+          "description": "浏览历史和下载记录",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\History",
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\History-journal"
+          ],
+          "estimatedSize": "20MB"
+        },
+        {
+          "id": "yandex_session",
+          "name": "会话数据",
+          "description": "当前标签页和窗口状态",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Sessions"
+          ],
+          "estimatedSize": "5MB"
+        },
+        {
+          "id": "yandex_local_storage",
+          "name": "本地存储",
+          "description": "网站LocalStorage数据",
+          "enabled": false,
+          "riskLevel": "medium",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Local Storage"
+          ],
+          "estimatedSize": "50MB"
+        },
+        {
+          "id": "yandex_form_data",
+          "name": "表单数据",
+          "description": "自动填充的表单数据",
+          "enabled": false,
+          "riskLevel": "high",
+          "warning": "清理后自动填充功能将失效",
+          "paths": [
+            "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\Default\\Web Data"
+          ],
+          "estimatedSize": "5MB"
+        }
+      ]
+    }
+  ]
+}

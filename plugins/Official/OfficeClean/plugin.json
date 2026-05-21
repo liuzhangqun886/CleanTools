@@ -1,0 +1,103 @@
+{
+  "id": "com.cleantools.official.office",
+  "name": "Office 专清",
+  "version": "1.0.0",
+  "author": "CleanTools Team",
+  "description": "清理 Microsoft Office 临时文件和缓存",
+  "license": "MIT",
+  "source": "Official",
+  "compatibility": {
+    "minHostVersion": "1.0.0",
+    "maxHostVersion": "2.0.0"
+  },
+  "assembly": {
+    "main": "OfficeCleanPlugin.dll",
+    "entryClass": "CleanTools.Plugins.Official.OfficeClean.OfficeCleanPlugin"
+  },
+  "category": "办公软件",
+  "tags": ["office", "word", "excel", "powerpoint", "缓存"],
+  "icon": "FileWord",
+  "cleanItems": [
+    {
+      "id": "word_temp",
+      "name": "Word 临时文件",
+      "description": "清理 Microsoft Word 临时文件",
+      "icon": "FileWord",
+      "enabled": true,
+      "requiresDetection": true,
+      "subItems": [
+        {
+          "id": "word_autorecover",
+          "name": "自动恢复文件",
+          "description": "Word 自动保存的恢复文件",
+          "enabled": true,
+          "paths": [
+            "%AppData%\\Microsoft\\Word"
+          ],
+          "patterns": ["*.asd", "*.wbk"]
+        },
+        {
+          "id": "word_temp_files",
+          "name": "临时文件",
+          "description": "Word 临时文件",
+          "enabled": true,
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Office\\UnsavedFiles"
+          ],
+          "patterns": ["*.docx", "*.doc"]
+        }
+      ]
+    },
+    {
+      "id": "excel_temp",
+      "name": "Excel 临时文件",
+      "description": "清理 Microsoft Excel 临时文件",
+      "icon": "FileExcel",
+      "enabled": true,
+      "requiresDetection": true,
+      "subItems": [
+        {
+          "id": "excel_autorecover",
+          "name": "自动恢复文件",
+          "description": "Excel 自动保存的恢复文件",
+          "enabled": true,
+          "paths": [
+            "%AppData%\\Microsoft\\Excel"
+          ],
+          "patterns": ["*.xlk", "*.xlb"]
+        }
+      ]
+    },
+    {
+      "id": "office_cache",
+      "name": "Office 缓存",
+      "description": "清理 Office 通用缓存文件",
+      "icon": "Cached",
+      "enabled": true,
+      "requiresDetection": false,
+      "subItems": [
+        {
+          "id": "office_cache_files",
+          "name": "缓存文件",
+          "description": "Office 缓存目录",
+          "enabled": true,
+          "paths": [
+            "%LocalAppData%\\Microsoft\\Office\\16.0\\OfficeFileCache",
+            "%LocalAppData%\\Microsoft\\Office\\15.0\\OfficeFileCache"
+          ],
+          "patterns": ["*"]
+        },
+        {
+          "id": "recent_files",
+          "name": "最近文件记录",
+          "description": "Office 最近打开的文件记录",
+          "enabled": false,
+          "paths": [
+            "%AppData%\\Microsoft\\Office\\Recent"
+          ],
+          "patterns": ["*.lnk"]
+        }
+      ]
+    }
+  ]
+}

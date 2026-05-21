@@ -1,0 +1,150 @@
+# ================================
+# .NET / Visual Studio
+# ================================
+bin/
+obj/
+out/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build results
+*.dll.config
+*.exe.config
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ================================
+# 操作系统
+# ================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ================================
+# 测试 / 覆盖率
+# ================================
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+
+# ================================
+# 发布产物
+# ================================
+publish/
+[Pp]ublish[Pp]rofiles/
+PublishProfiles/
+*.azurePubxml
+*.pubxml
+*.publishproj
+
+# ================================
+# 项目特有 - 备份与压缩包
+# ================================
+*.7z
+*.bak
+CleanTools_Backup_*.zip
+CleanTools.zip
+CleanTools UI Design.zip
+.kiro.7z
+.trae.7z
+
+# ================================
+# 项目特有 - 第三方工具与大文件
+# ================================
+# Everything 安装包/工具压缩包不入库，仅保留 SDK 头文件和 DLL
+libs/Everything-*-Setup.exe
+libs/Everything-1.4.*.x64/
+libs/Everything-*.zip
+libs/Everything-SDK.zip
+
+# 第三方工具二进制（用户需要自行下载）
+tools/
+
+# ================================
+# 项目特有 - 运行时数据
+# ================================
+# 运行时生成的数据库不入库，但保留 migrations SQL 和种子库 data/FileTypes.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+data/*_Backup_*.db
+# 历史遗留位置的 db 副本不入库（构建实际使用根目录 data/FileTypes.db）
+src/**/Data/*.db
+
+# 用户配置
+appsettings.Development.json
+appsettings.Local.json
+
+# ================================
+# AI/IDE 辅助工具
+# ================================
+.kiro/
+.trae/
+.claude/settings.local.json
+.claude/cache/
+
+# ================================
+# Node / 前端原型（CleanTools UI Design）
+# ================================
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ================================
+# 杂项
+# ================================
+32432
+nul
+*.log
+*.tmp

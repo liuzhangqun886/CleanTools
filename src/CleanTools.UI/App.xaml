@@ -1,0 +1,41 @@
+﻿<Application x:Class="CleanTools.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:CleanTools.UI"
+             xmlns:converters="clr-namespace:CleanTools.UI.Converters"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Material Design -->
+                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Blue" SecondaryColor="Teal" />
+                
+                <!-- 主题资源字典（默认亮色主题） -->
+                <ResourceDictionary Source="Resources/Themes/LightTheme.xaml"/>
+                
+                <!-- 语言资源字典（默认中文） -->
+                <ResourceDictionary Source="Resources/Languages/Strings.zh-CN.xaml"/>
+
+                <!-- 自定义资源字典 -->
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/Animations.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/CommonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <!-- 值转换器 -->
+            <converters:SizeConverter x:Key="SizeConverter"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:BoolToVisibilityInverseConverter x:Key="InverseBoolToVisibilityConverter"/>
+            <converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+            <converters:RiskLevelToColorConverter x:Key="RiskLevelToColorConverter"/>
+            <converters:RiskLevelToBackgroundConverter x:Key="RiskLevelToBackgroundConverter"/>
+            <converters:DriveToColorConverter x:Key="DriveToColorConverter"/>
+            <converters:FileExtensionToColorConverter x:Key="FileExtensionToColorConverter"/>
+            <converters:FileTypeCategoryToColorConverter x:Key="FileTypeCategoryToColorConverter"/>
+            <converters:StringToColorConverter x:Key="StringToColorConverter"/>
+            <converters:StringToPackIconKindConverter x:Key="StringToPackIconKindConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

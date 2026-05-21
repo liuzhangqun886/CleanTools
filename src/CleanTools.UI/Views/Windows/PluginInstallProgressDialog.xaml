@@ -1,0 +1,121 @@
+<Window x:Class="CleanTools.UI.Views.Windows.PluginInstallProgressDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="安装插件"
+        Width="420" Height="220"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+    
+    <Border Background="{DynamicResource CardBackgroundBrush}" 
+            CornerRadius="16" 
+            BorderBrush="{DynamicResource BorderBrush}" 
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="0" Opacity="0.3"/>
+        </Border.Effect>
+        
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 标题 -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                <Border Background="{DynamicResource ThirdPartyPurpleCardBrush}" 
+                        CornerRadius="10" Width="40" Height="40" Margin="0,0,12,0">
+                    <Path Width="20" Height="20" Stretch="Uniform" 
+                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" 
+                          Fill="White"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="正在安装插件" FontSize="16" FontWeight="SemiBold"
+                              Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBlock x:Name="StageText" Text="准备中..." FontSize="12"
+                              Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- 进度条 -->
+            <Grid Grid.Row="1" Margin="0,0,0,12">
+                <ProgressBar x:Name="ProgressBar" Height="8" Minimum="0" Maximum="100" Value="0"
+                            Background="{DynamicResource HoverBackgroundBrush}">
+                    <ProgressBar.Style>
+                        <Style TargetType="ProgressBar">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ProgressBar">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                            <Border x:Name="PART_Track" CornerRadius="4">
+                                                <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="4">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                            <GradientStop Color="#8B5CF6" Offset="0"/>
+                                                            <GradientStop Color="#A78BFA" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                            </Border>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ProgressBar.Style>
+                </ProgressBar>
+            </Grid>
+
+            <!-- 进度百分比 -->
+            <Grid Grid.Row="2" Margin="0,0,0,8">
+                <TextBlock x:Name="PercentageText" Text="0%" FontSize="12"
+                          Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <!-- 详细信息 -->
+            <TextBlock Grid.Row="3" x:Name="MessageText" Text="正在准备安装环境..."
+                      FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"
+                      TextWrapping="Wrap" VerticalAlignment="Center"/>
+
+            <!-- 取消按钮 -->
+            <Button Grid.Row="4" x:Name="CancelButton" Content="取消" Click="CancelButton_Click"
+                    HorizontalAlignment="Right" Padding="20,8" Margin="0,16,0,0" Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="CancelBorder" Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="CancelBorder" Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+    </Border>
+</Window>

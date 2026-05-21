@@ -1,0 +1,486 @@
+<Page x:Class="CleanTools.UI.Views.Pages.DatabaseManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:controls="clr-namespace:CleanTools.UI.Views.Controls"
+      Title="数据管理"
+      Background="{DynamicResource PrimaryBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="32,24,32,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 页面标题 -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="{DynamicResource Database.Title}"
+                          FontSize="24"
+                          FontWeight="SemiBold"
+                          Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="{DynamicResource Database.Description}"
+                          FontSize="13"
+                          Foreground="{DynamicResource SecondaryTextBrush}"
+                          Margin="0,6,0,0"/>
+            </StackPanel>
+
+            <!-- 统计仪表板 - 4个卡片 -->
+            <Grid Grid.Row="1" Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 总清理次数 - 蓝色 -->
+                <Border Grid.Column="0" CornerRadius="12" Padding="16"
+                        Background="{DynamicResource ThirdPartyBlueCardBrush}">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{DynamicResource ThirdPartyBlueGlow}" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource ThirdPartyBlueIconBgBrush}" CornerRadius="8" Width="40" Height="40" HorizontalAlignment="Left">
+                                <Path Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Data="M7,2V13H10V22L17,10H13L17,2H7Z" Fill="White"/>
+                            </Border>
+                            <Path Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                  Data="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z" Fill="#FFFFFFCC"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="{DynamicResource Database.TotalCleanCount}" FontSize="11" Foreground="#FFFFFFCC"/>
+                            <TextBlock Text="{Binding TotalCleanCount}" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,2,0,2"/>
+                            <TextBlock Text="{DynamicResource Database.ScansUnit}" FontSize="10" Foreground="#FFFFFF99"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 节省空间 - 绿色 -->
+                <Border Grid.Column="2" CornerRadius="12" Padding="16"
+                        Background="{DynamicResource ThirdPartyGreenCardBrush}">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{DynamicResource ThirdPartyGreenGlow}" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource ThirdPartyGreenIconBgBrush}" CornerRadius="8" Width="40" Height="40" HorizontalAlignment="Left">
+                                <Path Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Data="M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M12,4A6,6 0 0,0 6,10C6,13.31 8.69,16 12.1,16L11.22,13.77C10.95,13.29 11.11,12.68 11.59,12.4L12.45,11.9C12.93,11.63 13.54,11.79 13.82,12.27L15.74,14.69C17.12,13.59 18,11.9 18,10A6,6 0 0,0 12,4M12,9A1,1 0 0,1 13,10A1,1 0 0,1 12,11A1,1 0 0,1 11,10A1,1 0 0,1 12,9M7,18A1,1 0 0,0 6,19A1,1 0 0,0 7,20A1,1 0 0,0 8,19A1,1 0 0,0 7,18M12.09,13.27L14.58,19.58L17.17,18.08L12.95,12.77L12.09,13.27Z" Fill="White"/>
+                            </Border>
+                            <Path Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                  Data="M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z" Fill="#FFFFFFCC"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="{DynamicResource Database.SpaceSaved}" FontSize="11" Foreground="#FFFFFFCC"/>
+                            <TextBlock Text="{Binding SpaceFreed}" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,2,0,2"/>
+                            <TextBlock Text="{DynamicResource Database.Freed}" FontSize="10" Foreground="#FFFFFF99"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 清理项目 - 紫色 -->
+                <Border Grid.Column="4" CornerRadius="12" Padding="16"
+                        Background="{DynamicResource ThirdPartyPurpleCardBrush}">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{DynamicResource ThirdPartyPurpleGlow}" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource ThirdPartyPurpleIconBgBrush}" CornerRadius="8" Width="40" Height="40" HorizontalAlignment="Left">
+                                <Path Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Data="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M9.54,15.65L11.63,17.74L10.35,19L7,15.65L10.35,12.3L11.63,13.56L9.54,15.65M17,15.65L13.65,19L12.38,17.74L14.47,15.65L12.38,13.56L13.65,12.3L17,15.65Z" Fill="White"/>
+                            </Border>
+                            <Path Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                  Data="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" Fill="#FFFFFFCC"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="{DynamicResource Database.CleanItems}" FontSize="11" Foreground="#FFFFFFCC"/>
+                            <TextBlock Text="{Binding ItemsCleaned}" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,2,0,2"/>
+                            <TextBlock Text="{DynamicResource Database.FilesUnit}" FontSize="10" Foreground="#FFFFFF99"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 上次清理 - 橙色 -->
+                <Border Grid.Column="6" CornerRadius="12" Padding="16"
+                        Background="{DynamicResource ThirdPartyOrangeCardBrush}">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{DynamicResource ThirdPartyOrangeGlow}" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource ThirdPartyOrangeIconBgBrush}" CornerRadius="8" Width="40" Height="40" HorizontalAlignment="Left">
+                                <Path Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Data="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" Fill="White"/>
+                            </Border>
+                            <Path Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                  Data="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z" Fill="#FFFFFFCC"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="{DynamicResource Database.LastClean}" FontSize="11" Foreground="#FFFFFFCC"/>
+                            <TextBlock Text="{Binding LastCleanDate}" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,2,0,2"/>
+                            <TextBlock Text="{DynamicResource Database.RecentActivity}" FontSize="10" Foreground="#FFFFFF99"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- 流氓软件规则更新卡片 -->
+            <Border Grid.Row="2" CornerRadius="12" Padding="16" Margin="0,0,0,20"
+                    Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- 图标 -->
+                    <Border Grid.Column="0" Width="48" Height="48" CornerRadius="10" Margin="0,0,16,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#EF4444" Offset="0"/>
+                                <GradientStop Color="#B91C1C" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Path Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Data="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.1 14.8,9.5V11C15.4,11 16,11.6 16,12.3V15.8C16,16.4 15.4,17 14.7,17H9.2C8.6,17 8,16.4 8,15.7V12.2C8,11.6 8.6,11 9.2,11V9.5C9.2,8.1 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z" 
+                              Fill="White"/>
+                    </Border>
+                    
+                    <!-- 信息 -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Database.RogueRules}" FontSize="15" FontWeight="SemiBold"
+                                  Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{DynamicResource Database.FolderPatterns}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text=": " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text="{Binding RogueFolderCount, Mode=OneWay}" FontSize="12" Foreground="#EF4444" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Database.ItemsUnit}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text=" · " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Database.SignatureBlacklist}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text=": " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text="{Binding RogueSignatureCount, Mode=OneWay}" FontSize="12" Foreground="#F59E0B" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Database.ItemsUnit}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                            <TextBlock Text="{DynamicResource Database.LastUpdate}" FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text=": " FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text="{Binding RogueRulesLastUpdate, Mode=OneWay}" FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text=" · " FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Database.DataSource}" FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                            <TextBlock Text=": SoftCnKiller" FontSize="11" Foreground="{DynamicResource TertiaryTextBrush}"/>
+                        </StackPanel>
+                        <!-- 更新状态 -->
+                        <TextBlock Text="{Binding RogueRulesUpdateStatus}" FontSize="11" Foreground="#8B5CF6" Margin="0,2,0,0"
+                                  Visibility="{Binding IsUpdatingRogueRules, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    </StackPanel>
+                    
+                    <!-- 按钮区域 -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- 配置源按钮 -->
+                        <Button Command="{Binding ConfigureUpdateSourceCommand}" 
+                                IsEnabled="{Binding IsUpdatingRogueRules, Converter={StaticResource InverseBooleanConverter}}"
+                                Padding="12,10" Cursor="Hand" Margin="0,0,8,0">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"
+                                      Data="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" 
+                                      Fill="{DynamicResource PrimaryTextBrush}"/>
+                                <TextBlock Text="{DynamicResource Database.ConfigureSource}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <!-- 更新按钮 -->
+                        <Button Command="{Binding UpdateRogueRulesCommand}" 
+                                IsEnabled="{Binding IsUpdatingRogueRules, Converter={StaticResource InverseBooleanConverter}}"
+                                Padding="16,10" Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                            <GradientStop Color="#8B5CF6" Offset="0"/>
+                                                            <GradientStop Color="#6366F1" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background">
+                                                            <Setter.Value>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                    <GradientStop Color="#7C3AED" Offset="0"/>
+                                                                    <GradientStop Color="#4F46E5" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"
+                                      Data="M21,10.12H14.22L16.96,7.3C14.23,4.6 9.81,4.5 7.08,7.2C4.35,9.91 4.35,14.28 7.08,17C9.81,19.7 14.23,19.7 16.96,17C18.32,15.65 19,14.08 19,12.1H21C21,14.08 20.12,16.65 18.36,18.39C14.85,21.87 9.15,21.87 5.64,18.39C2.14,14.92 2.11,9.28 5.62,5.81C9.13,2.34 14.76,2.34 18.27,5.81L21,3V10.12M12.5,8V12.25L16,14.33L15.28,15.54L11,13V8H12.5Z" 
+                                      Fill="White"/>
+                                <TextBlock Text="{DynamicResource Database.OnlineUpdate}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center" FontWeight="Medium"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 数据库管理区域标题 -->
+            <Grid Grid.Row="3" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{DynamicResource Database.DatabaseMgmt}"
+                              FontSize="18"
+                              FontWeight="SemiBold"
+                              Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <TextBlock Text="{DynamicResource Database.Total}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text=" " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding Tables.Count, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text=" " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{DynamicResource Database.ConfigItemsCount}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text=" · " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{DynamicResource Database.ClickToManage}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Command="{Binding RefreshCommand}" Padding="14,8" Margin="0,0,8,0" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"
+                                  Data="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" 
+                                  Fill="{DynamicResource PrimaryTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Database.Refresh}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding ExportCommand}" Padding="14,8" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"
+                                  Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" 
+                                  Fill="{DynamicResource PrimaryTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Database.Export}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- 数据库卡片网格 - 3列 -->
+            <ItemsControl Grid.Row="4" ItemsSource="{Binding Tables}" Margin="0,0,0,24">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:DatabaseTableCard Margin="0,0,12,12"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- 历史记录区域 -->
+            <Grid Grid.Row="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 历史记录标题 -->
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{DynamicResource Database.History}"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{DynamicResource Database.Recent3Days}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text=" · " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text="{Binding TotalHistoryCount, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text=" " FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Database.RecordsUnit}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- 清空历史按钮 -->
+                    <Button Grid.Column="1" Command="{Binding ClearHistoryCommand}" Padding="14,8" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                                <Setter Property="Foreground" Value="#EF4444"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="BorderBrush" Value="#FECACA"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#FEE2E2"/>
+                                        <Setter Property="BorderBrush" Value="#EF4444"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Width="14" Height="14" Stretch="Uniform" VerticalAlignment="Center"
+                                  Data="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" 
+                                  Fill="#EF4444"/>
+                            <TextBlock Text="{DynamicResource Database.ClearHistory}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                
+                <!-- 历史记录列表 -->
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding HistoryRecords}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <controls:HistoryRecordCard Margin="0,0,0,12"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

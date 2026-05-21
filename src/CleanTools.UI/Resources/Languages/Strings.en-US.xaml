@@ -1,0 +1,418 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Common -->
+    <sys:String x:Key="App.Name">CleanTools</sys:String>
+    <sys:String x:Key="App.Confirm">Confirm</sys:String>
+    <sys:String x:Key="App.Cancel">Cancel</sys:String>
+    <sys:String x:Key="App.Close">Close</sys:String>
+    <sys:String x:Key="App.Save">Save</sys:String>
+    <sys:String x:Key="App.Delete">Delete</sys:String>
+    <sys:String x:Key="App.Edit">Edit</sys:String>
+    <sys:String x:Key="App.Add">Add</sys:String>
+    <sys:String x:Key="App.Remove">Remove</sys:String>
+    <sys:String x:Key="App.Refresh">Refresh</sys:String>
+    <sys:String x:Key="App.Loading">Loading...</sys:String>
+    <sys:String x:Key="App.Error">Error</sys:String>
+    <sys:String x:Key="App.Success">Success</sys:String>
+    <sys:String x:Key="App.Warning">Warning</sys:String>
+    <sys:String x:Key="App.Info">Info</sys:String>
+    <sys:String x:Key="App.Yes">Yes</sys:String>
+    <sys:String x:Key="App.No">No</sys:String>
+    <sys:String x:Key="App.All">All</sys:String>
+    <sys:String x:Key="App.None">None</sys:String>
+    <sys:String x:Key="App.Search">Search</sys:String>
+    <sys:String x:Key="App.SearchPlaceholder">Search...</sys:String>
+
+    <!-- Sidebar -->
+    <sys:String x:Key="Sidebar.DoubleClickToggle">Double-click to toggle collapse</sys:String>
+    <sys:String x:Key="Sidebar.Version">Version {0}</sys:String>
+    <sys:String x:Key="Sidebar.VersionDisplay">Version 2.5.0</sys:String>
+
+    <!-- Navigation -->
+    <sys:String x:Key="Nav.Scan">Scan &amp; Clean</sys:String>
+    <sys:String x:Key="Nav.Plugins">Built-in Plugins</sys:String>
+    <sys:String x:Key="Nav.ThirdParty">Third-Party Plugins</sys:String>
+    <sys:String x:Key="Nav.Database">Data Management</sys:String>
+    <sys:String x:Key="Nav.Settings">Settings</sys:String>
+    <sys:String x:Key="Nav.Help">Help</sys:String>
+    <sys:String x:Key="Nav.About">About</sys:String>
+
+    <!-- Scan Page -->
+    <sys:String x:Key="Scan.Title">Scan &amp; Clean</sys:String>
+    <sys:String x:Key="Scan.Description">Scan system junk files and clean up to free space</sys:String>
+    <sys:String x:Key="Scan.StartScan">Start Scan</sys:String>
+    <sys:String x:Key="Scan.StopScan">Stop Scan</sys:String>
+    <sys:String x:Key="Scan.Stop">Stop</sys:String>
+    <sys:String x:Key="Scan.Scanning">Scanning...</sys:String>
+    <sys:String x:Key="Scan.ScanningSystem">Scanning System</sys:String>
+    <sys:String x:Key="Scan.ScanningDesc">Scanning junk files based on enabled plugin configurations</sys:String>
+    <sys:String x:Key="Scan.ScanComplete">Scan Complete</sys:String>
+    <sys:String x:Key="Scan.SystemScan">System Scan</sys:String>
+    <sys:String x:Key="Scan.SystemScanDesc">Scan and clean system junk files based on enabled plugin configurations</sys:String>
+    <sys:String x:Key="Scan.EnabledPlugins">Enabled Plugins</sys:String>
+    <sys:String x:Key="Scan.ScanResult">Scan Results</sys:String>
+    <sys:String x:Key="Scan.Items">items</sys:String>
+    <sys:String x:Key="Scan.Database">Database</sys:String>
+    <sys:String x:Key="Scan.NoJunk">No junk files found</sys:String>
+    <sys:String x:Key="Scan.FoundJunk">Junk files found</sys:String>
+    <sys:String x:Key="Scan.TotalSize">Total Size</sys:String>
+    <sys:String x:Key="Scan.TotalFiles">Total Files</sys:String>
+    <sys:String x:Key="Scan.SelectAll">Select All</sys:String>
+    <sys:String x:Key="Scan.DeselectAll">Deselect All</sys:String>
+    <sys:String x:Key="Scan.CleanSelected">Clean Selected</sys:String>
+    <sys:String x:Key="Scan.QuickScan">Quick Scan</sys:String>
+    <sys:String x:Key="Scan.DeepScan">Deep Scan</sys:String>
+    <sys:String x:Key="Scan.CustomScan">Custom Scan</sys:String>
+    <sys:String x:Key="Scan.ScanProgress">Scan Progress</sys:String>
+    <sys:String x:Key="Scan.ScanTime">Scan Time</sys:String>
+    <sys:String x:Key="Scan.PluginCount">Plugin Count</sys:String>
+    <sys:String x:Key="Scan.LastScan">Last Scan</sys:String>
+    <sys:String x:Key="Scan.Never">Never</sys:String>
+
+    <!-- Clean Page -->
+    <sys:String x:Key="Clean.Title">Clean Results</sys:String>
+    <sys:String x:Key="Clean.ScanResult">Scan Results</sys:String>
+    <sys:String x:Key="Clean.Description">Review scan results and select files to clean</sys:String>
+    <sys:String x:Key="Clean.BackToScan">Back to Scan</sys:String>
+    <sys:String x:Key="Clean.InitSuccess">Initialized</sys:String>
+    <sys:String x:Key="Clean.StartClean">Start Clean</sys:String>
+    <sys:String x:Key="Clean.StopClean">Stop Clean</sys:String>
+    <sys:String x:Key="Clean.Cleaning">Cleaning...</sys:String>
+    <sys:String x:Key="Clean.CleanComplete">Clean Complete</sys:String>
+    <sys:String x:Key="Clean.CleanFailed">Clean Failed</sys:String>
+    <sys:String x:Key="Clean.CleanedSize">Space Freed</sys:String>
+    <sys:String x:Key="Clean.CleanedFiles">Files Cleaned</sys:String>
+    <sys:String x:Key="Clean.FailedFiles">Failed Files</sys:String>
+    <sys:String x:Key="Clean.SkippedFiles">Skipped Files</sys:String>
+    <sys:String x:Key="Clean.CleanProgress">Clean Progress</sys:String>
+    <sys:String x:Key="Clean.MoveToRecycleBin">Move to Recycle Bin</sys:String>
+    <sys:String x:Key="Clean.PermanentDelete">Permanent Delete</sys:String>
+    <sys:String x:Key="Clean.ConfirmClean">Confirm Clean</sys:String>
+    <sys:String x:Key="Clean.ConfirmCleanMessage">Are you sure you want to clean the selected files?</sys:String>
+    <sys:String x:Key="Clean.ExportReport">Export Report</sys:String>
+    <sys:String x:Key="Clean.ViewDetails">View Details</sys:String>
+
+    <!-- Plugins Page -->
+    <sys:String x:Key="Plugins.OfficialBadge">Official</sys:String>
+    <sys:String x:Key="Plugins.Categories">categories</sys:String>
+    <sys:String x:Key="Plugins.ConfigItems">configs</sys:String>
+    <sys:String x:Key="Plugins.Running">Running</sys:String>
+    <sys:String x:Key="Plugins.ConfigPlugin">Configure</sys:String>
+    <sys:String x:Key="Plugins.Title">Built-in Plugins</sys:String>
+    <sys:String x:Key="Plugins.TitleDesc">Official cleaning plugins provided by CleanTools, safe and reliable</sys:String>
+    <sys:String x:Key="Plugins.OfficialPlugins">Official Plugins</sys:String>
+    <sys:String x:Key="Plugins.ProfessionalTools">Professional cleaning tools</sys:String>
+    <sys:String x:Key="Plugins.Enabled">Enabled</sys:String>
+    <sys:String x:Key="Plugins.Disabled">Disabled</sys:String>
+    <sys:String x:Key="Plugins.ActivePlugins">Active Plugins</sys:String>
+    <sys:String x:Key="Plugins.InactivePlugins">Inactive</sys:String>
+    <sys:String x:Key="Plugins.Configure">Configure</sys:String>
+    <sys:String x:Key="Plugins.Enable">Enable</sys:String>
+    <sys:String x:Key="Plugins.Disable">Disable</sys:String>
+    <sys:String x:Key="Plugins.PluginCount">Total Plugins</sys:String>
+    <sys:String x:Key="Plugins.EnabledCount">Enabled</sys:String>
+    <sys:String x:Key="Plugins.DisabledCount">Disabled</sys:String>
+    <sys:String x:Key="Plugins.Author">Author</sys:String>
+    <sys:String x:Key="Plugins.Version">Version</sys:String>
+    <sys:String x:Key="Plugins.Description">Description</sys:String>
+
+    <!-- Third-Party Plugins Page -->
+    <sys:String x:Key="ThirdParty.Title">Third-Party Plugins</sys:String>
+    <sys:String x:Key="ThirdParty.TitleDesc">Extension plugins from community developers to enrich system cleaning</sys:String>
+    <sys:String x:Key="ThirdParty.TotalPlugins">Total Plugins</sys:String>
+    <sys:String x:Key="ThirdParty.PluginsUnit">plugins</sys:String>
+    <sys:String x:Key="ThirdParty.Running">Running</sys:String>
+    <sys:String x:Key="ThirdParty.ActivePlugins">Active Plugins</sys:String>
+    <sys:String x:Key="ThirdParty.RecycleBin">Recycle Bin</sys:String>
+    <sys:String x:Key="ThirdParty.PendingDelete">Pending Delete</sys:String>
+    <sys:String x:Key="ThirdParty.Uninstall">Uninstall</sys:String>
+    <sys:String x:Key="ThirdParty.Install">Install</sys:String>
+    <sys:String x:Key="ThirdParty.InstallFromFile">Install from File</sys:String>
+    <sys:String x:Key="ThirdParty.SearchPlaceholder">Search plugins...</sys:String>
+    <sys:String x:Key="ThirdParty.NoPlugins">No third-party plugins</sys:String>
+    <sys:String x:Key="ThirdParty.ConfirmUninstall">Confirm Uninstall</sys:String>
+    <sys:String x:Key="ThirdParty.ConfirmUninstallMessage">Are you sure you want to uninstall this plugin?</sys:String>
+
+    <!-- Database Page -->
+    <sys:String x:Key="Database.Title">Data Management</sys:String>
+    <sys:String x:Key="Database.Description">Manage database configuration and view operation history</sys:String>
+    <sys:String x:Key="Database.FileTypes">File Types</sys:String>
+    <sys:String x:Key="Database.ScanHistory">Scan History</sys:String>
+    <sys:String x:Key="Database.CleanHistory">Clean History</sys:String>
+    <sys:String x:Key="Database.AddType">Add Type</sys:String>
+    <sys:String x:Key="Database.EditType">Edit Type</sys:String>
+    <sys:String x:Key="Database.DeleteType">Delete Type</sys:String>
+    <sys:String x:Key="Database.ClearHistory">Clear History</sys:String>
+    <sys:String x:Key="Database.ExportData">Export Data</sys:String>
+    <sys:String x:Key="Database.ImportData">Import Data</sys:String>
+    <sys:String x:Key="Database.TotalCleanCount">Total Cleans</sys:String>
+    <sys:String x:Key="Database.ScansUnit">scans</sys:String>
+    <sys:String x:Key="Database.SpaceSaved">Space Saved</sys:String>
+    <sys:String x:Key="Database.Freed">freed</sys:String>
+    <sys:String x:Key="Database.CleanItems">Cleaned Items</sys:String>
+    <sys:String x:Key="Database.FilesUnit">files</sys:String>
+    <sys:String x:Key="Database.LastClean">Last Clean</sys:String>
+    <sys:String x:Key="Database.RecentActivity">recent activity</sys:String>
+    <sys:String x:Key="Database.RogueRules">Rogue Software Detection Rules</sys:String>
+    <sys:String x:Key="Database.FolderPatterns">Folder Patterns</sys:String>
+    <sys:String x:Key="Database.SignatureBlacklist">Signature Blacklist</sys:String>
+    <sys:String x:Key="Database.ItemsUnit">items</sys:String>
+    <sys:String x:Key="Database.LastUpdate">Last Update</sys:String>
+    <sys:String x:Key="Database.DataSource">Data Source</sys:String>
+    <sys:String x:Key="Database.ConfigureSource">Configure</sys:String>
+    <sys:String x:Key="Database.OnlineUpdate">Update</sys:String>
+    <sys:String x:Key="Database.DatabaseMgmt">Database Management</sys:String>
+    <sys:String x:Key="Database.ConfigItemsCount">config items</sys:String>
+    <sys:String x:Key="Database.ClickToManage">Click to manage and configure</sys:String>
+    <sys:String x:Key="Database.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Database.Export">Export</sys:String>
+    <sys:String x:Key="Database.History">History</sys:String>
+    <sys:String x:Key="Database.Recent3Days">Last 3 days</sys:String>
+    <sys:String x:Key="Database.RecordsUnit">records</sys:String>
+    <sys:String x:Key="Database.Total">Total</sys:String>
+
+    <!-- Settings Page -->
+    <sys:String x:Key="Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Settings.Description">Manage application preferences and options</sys:String>
+    <sys:String x:Key="Settings.General">General</sys:String>
+    <sys:String x:Key="Settings.GeneralDesc">System startup and behavior</sys:String>
+    <sys:String x:Key="Settings.Theme">Theme</sys:String>
+    <sys:String x:Key="Settings.ThemeDesc">Toggle dark/light mode</sys:String>
+    <sys:String x:Key="Settings.DarkMode">Dark Mode</sys:String>
+    <sys:String x:Key="Settings.LightMode">Light Mode</sys:String>
+    <sys:String x:Key="Settings.Light">Light</sys:String>
+    <sys:String x:Key="Settings.Dark">Dark</sys:String>
+    <sys:String x:Key="Settings.Language">Language</sys:String>
+    <sys:String x:Key="Settings.LanguageDesc">中文 / English</sys:String>
+    <sys:String x:Key="Settings.AutoStart">Auto Start</sys:String>
+    <sys:String x:Key="Settings.AutoStartDesc">Run CleanTools when system starts</sys:String>
+    <sys:String x:Key="Settings.MinimizeToTray">Minimize to Tray</sys:String>
+    <sys:String x:Key="Settings.CheckUpdates">Check for Updates on Startup</sys:String>
+    <sys:String x:Key="Settings.CleanSettings">Clean Settings</sys:String>
+    <sys:String x:Key="Settings.ConfirmBeforeClean">Confirm Before Clean</sys:String>
+    <sys:String x:Key="Settings.MoveToRecycleBin">Move to Recycle Bin</sys:String>
+    <sys:String x:Key="Settings.MaxParallelTasks">Max Parallel Tasks</sys:String>
+    <sys:String x:Key="Settings.Notifications">Notifications</sys:String>
+    <sys:String x:Key="Settings.NotificationsDesc">Show cleanup notifications in taskbar</sys:String>
+    <sys:String x:Key="Settings.EnableNotifications">Enable Notifications</sys:String>
+    <sys:String x:Key="Settings.AutoClean">Auto Clean</sys:String>
+    <sys:String x:Key="Settings.AutoCleanDesc">Run quick scan every 7 days</sys:String>
+    <sys:String x:Key="Settings.Personalization">Personalization</sys:String>
+    <sys:String x:Key="Settings.PersonalizationDesc">Interface appearance and language</sys:String>
+    <sys:String x:Key="Settings.StartPage">Start Page</sys:String>
+    <sys:String x:Key="Settings.StartPageDesc">Customize the startup page</sys:String>
+    <sys:String x:Key="Settings.StartPage.Scan">Scan &amp; Clean</sys:String>
+    <sys:String x:Key="Settings.StartPage.Plugins">Plugin Management</sys:String>
+    <sys:String x:Key="Settings.StartPage.Data">Data Management</sys:String>
+    <sys:String x:Key="Settings.OtherOptions">Other Options</sys:String>
+    <sys:String x:Key="Settings.OtherOptionsDesc">Advanced features and maintenance</sys:String>
+    <sys:String x:Key="Settings.UserExperience">User Experience Program</sys:String>
+    <sys:String x:Key="Settings.UserExperienceDesc">Send anonymous usage statistics to improve software</sys:String>
+    <sys:String x:Key="Settings.BetaUpdate">Beta Updates</sys:String>
+    <sys:String x:Key="Settings.BetaUpdateDesc">Get early access to new features (may be unstable)</sys:String>
+    <sys:String x:Key="Settings.MaintenanceTools">Maintenance Tools</sys:String>
+    <sys:String x:Key="Settings.ExportLogs">Export Debug Logs</sys:String>
+    <sys:String x:Key="Settings.ResetAll">Reset All Settings</sys:String>
+    <sys:String x:Key="Settings.ResetSettings">Reset Settings</sys:String>
+    <sys:String x:Key="Settings.ResetConfirm">Are you sure you want to reset all settings to default?</sys:String>
+    <sys:String x:Key="Settings.SaveSuccess">Settings saved</sys:String>
+    <sys:String x:Key="Settings.ResetSuccess">Settings reset to default</sys:String>
+    <sys:String x:Key="Settings.About">About</sys:String>
+
+    <!-- Help Page -->
+    <sys:String x:Key="Help.Title">Help</sys:String>
+    <sys:String x:Key="Help.PageTitle">Help Center</sys:String>
+    <sys:String x:Key="Help.WelcomeTitle">How can we help you?</sys:String>
+    <sys:String x:Key="Help.SearchPlaceholder">Search for questions, features, or tutorials...</sys:String>
+    <sys:String x:Key="Help.UserGuide">User Guide</sys:String>
+    <sys:String x:Key="Help.FAQ">FAQ</sys:String>
+    <sys:String x:Key="Help.Feedback">Feedback</sys:String>
+    <sys:String x:Key="Help.CheckUpdate">Check for Updates</sys:String>
+    <sys:String x:Key="Help.QuickStart">Quick Start</sys:String>
+    <sys:String x:Key="Help.QuickStart.WhatIs">What is CleanTools?</sys:String>
+    <sys:String x:Key="Help.QuickStart.FirstScan">How to perform your first full scan?</sys:String>
+    <sys:String x:Key="Help.QuickStart.DarkMode">Dark mode and personalization</sys:String>
+    <sys:String x:Key="Help.QuickStart.Shortcuts">Keyboard shortcuts</sys:String>
+    <sys:String x:Key="Help.CleanOptimize">Clean &amp; Optimize</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.Results">Understanding scan results</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.SafeClean">How to safely clean system junk?</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.LargeFiles">Large file cleanup guide</sys:String>
+    <sys:String x:Key="Help.CleanOptimize.Recovery">Recover deleted files</sys:String>
+    <sys:String x:Key="Help.DataManagement">Data Management</sys:String>
+    <sys:String x:Key="Help.DataManagement.Backup">Back up important data</sys:String>
+    <sys:String x:Key="Help.DataManagement.Migration">Data migration tool tutorial</sys:String>
+    <sys:String x:Key="Help.DataManagement.Report">Space analysis report guide</sys:String>
+    <sys:String x:Key="Help.DataManagement.Duplicates">Duplicate file finder</sys:String>
+    <sys:String x:Key="Help.PluginSystem">Plugin System</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Install">How to install third-party plugins?</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Recommended">Recommended official plugins</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Docs">Plugin development documentation</sys:String>
+    <sys:String x:Key="Help.PluginSystem.Security">Plugin security mechanism</sys:String>
+    <sys:String x:Key="Help.Copyright">© 2024 CleanTools Inc. All rights reserved.</sys:String>
+
+    <!-- About Page -->
+    <sys:String x:Key="About.Title">About</sys:String>
+    <sys:String x:Key="About.Version">Version</sys:String>
+    <sys:String x:Key="About.Copyright">Copyright</sys:String>
+    <sys:String x:Key="About.License">License</sys:String>
+    <sys:String x:Key="About.Website">Website</sys:String>
+    <sys:String x:Key="About.GitHub">GitHub</sys:String>
+    <sys:String x:Key="About.CheckUpdate">Check for Updates</sys:String>
+    <sys:String x:Key="About.ReleaseUrl">Release Page</sys:String>
+    <sys:String x:Key="About.ThirdPartyComponents">Third-Party Components</sys:String>
+    <sys:String x:Key="About.EverythingDesc"> - File Search Engine © voidtools</sys:String>
+
+    <!-- Dialogs -->
+    <sys:String x:Key="Dialog.Confirm">Confirm</sys:String>
+    <sys:String x:Key="Dialog.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Dialog.OK">OK</sys:String>
+    <sys:String x:Key="Dialog.Error">Error</sys:String>
+    <sys:String x:Key="Dialog.Warning">Warning</sys:String>
+    <sys:String x:Key="Dialog.Info">Info</sys:String>
+
+    <!-- File Size Units -->
+    <sys:String x:Key="Size.Bytes">Bytes</sys:String>
+    <sys:String x:Key="Size.KB">KB</sys:String>
+    <sys:String x:Key="Size.MB">MB</sys:String>
+    <sys:String x:Key="Size.GB">GB</sys:String>
+    <sys:String x:Key="Size.TB">TB</sys:String>
+
+    <!-- Time Related -->
+    <sys:String x:Key="Time.Just">Just now</sys:String>
+    <sys:String x:Key="Time.MinutesAgo">{0} minutes ago</sys:String>
+    <sys:String x:Key="Time.HoursAgo">{0} hours ago</sys:String>
+    <sys:String x:Key="Time.DaysAgo">{0} days ago</sys:String>
+
+    <!-- Clean Report -->
+    <sys:String x:Key="Report.Title">Clean Report</sys:String>
+    <sys:String x:Key="Report.Subtitle">View detailed results of the cleaning operation</sys:String>
+    <sys:String x:Key="Report.Summary">Summary</sys:String>
+    <sys:String x:Key="Report.Details">Details</sys:String>
+    <sys:String x:Key="Report.Success">Success</sys:String>
+    <sys:String x:Key="Report.Failed">Failed</sys:String>
+    <sys:String x:Key="Report.Skipped">Skipped</sys:String>
+    <sys:String x:Key="Report.FreedSpace">Space Freed</sys:String>
+    <sys:String x:Key="Report.SuccessItems">Success Items</sys:String>
+    <sys:String x:Key="Report.FailedItems">Failed Items</sys:String>
+    <sys:String x:Key="Report.SkippedItems">Skipped Items</sys:String>
+    <sys:String x:Key="Report.CompletedAt">Completed at: </sys:String>
+    <sys:String x:Key="Report.Close">Close</sys:String>
+    <sys:String x:Key="Report.GeneratedAt">Generated At</sys:String>
+    <sys:String x:Key="Report.Duration">Duration</sys:String>
+    <sys:String x:Key="Report.ExportHtml">Export HTML</sys:String>
+    <sys:String x:Key="Report.ExportJson">Export JSON</sys:String>
+    <sys:String x:Key="Report.ExportCsv">Export CSV</sys:String>
+    <sys:String x:Key="Report.ExportTxt">Export TXT</sys:String>
+    <sys:String x:Key="Report.ExportHtmlTooltip">Export as HTML format, viewable and printable in browser</sys:String>
+    <sys:String x:Key="Report.ExportJsonTooltip">Export as JSON format for programmatic processing</sys:String>
+    <sys:String x:Key="Report.ExportCsvTooltip">Export as CSV format, can be opened with Excel</sys:String>
+    <sys:String x:Key="Report.ExportTxtTooltip">Export as plain text format</sys:String>
+
+    <!-- Everything Related -->
+    <sys:String x:Key="Everything.NotRunning">Everything is not running</sys:String>
+    <sys:String x:Key="Everything.StartGuide">Setup Guide</sys:String>
+    <sys:String x:Key="Everything.Installing">Installing Everything...</sys:String>
+    <sys:String x:Key="Everything.Ready">Everything is ready</sys:String>
+    <sys:String x:Key="Everything.Required">Everything Required</sys:String>
+    <sys:String x:Key="Everything.RequiredTitle">Everything Installation Required</sys:String>
+    <sys:String x:Key="Everything.RequiredSubtitle">File search dependency</sys:String>
+    <sys:String x:Key="Everything.RequiredDesc">CleanTools requires Everything search engine</sys:String>
+    <sys:String x:Key="Everything.RequiredInfo">Everything is a free, efficient file search tool. CleanTools relies on it to quickly scan and locate junk files. Click the button below to install.</sys:String>
+    <sys:String x:Key="Everything.Feature1">Ultra-fast file search, instant results</sys:String>
+    <sys:String x:Key="Everything.Feature2">Completely free, auto-starts with system</sys:String>
+    <sys:String x:Key="Everything.Feature3">Lightweight, minimal resource usage</sys:String>
+    <sys:String x:Key="Everything.InstallWait">Please wait, will continue automatically after installation</sys:String>
+    <sys:String x:Key="Everything.ExitApp">Exit Application</sys:String>
+    <sys:String x:Key="Everything.InstallNow">Install Now</sys:String>
+    <sys:String x:Key="Everything.ExecuteAction">Execute</sys:String>
+    <sys:String x:Key="Everything.Recheck">Recheck</sys:String>
+    <sys:String x:Key="Everything.ViewSetupGuide">View Setup Guide</sys:String>
+    <sys:String x:Key="Everything.Initializing">Initializing</sys:String>
+    <sys:String x:Key="Everything.ServiceStarting">Starting Everything Service</sys:String>
+    <sys:String x:Key="Everything.PleaseWait">Please wait...</sys:String>
+    <sys:String x:Key="Everything.StartingEverything">Starting Everything...</sys:String>
+    <sys:String x:Key="Everything.ScanRequiresService">Scan feature requires Everything service</sys:String>
+
+    <!-- Add File Type Dialog -->
+    <sys:String x:Key="FileType.AddRule">Add File Recognition Rule</sys:String>
+    <sys:String x:Key="FileType.CurrentItem">Current Item</sys:String>
+    <sys:String x:Key="FileType.Type">Type</sys:String>
+    <sys:String x:Key="FileType.Size">Size</sys:String>
+    <sys:String x:Key="FileType.Directory">Directory</sys:String>
+    <sys:String x:Key="FileType.MatchMethod">Match Method</sys:String>
+    <sys:String x:Key="FileType.ExactPath">Exact Path Match</sys:String>
+    <sys:String x:Key="FileType.DirName">Directory/File Name Match</sys:String>
+    <sys:String x:Key="FileType.ParentDir">Parent Directory Match</sys:String>
+    <sys:String x:Key="FileType.Keyword">Keyword Match</sys:String>
+    <sys:String x:Key="FileType.PathContains">Path contains specified keyword</sys:String>
+    <sys:String x:Key="FileType.Extension">Extension Match</sys:String>
+    <sys:String x:Key="FileType.RuleInfo">Rule Information</sys:String>
+    <sys:String x:Key="FileType.Category">Category</sys:String>
+    <sys:String x:Key="FileType.DisplayName">Display Name</sys:String>
+    <sys:String x:Key="FileType.Description">Description</sys:String>
+    <sys:String x:Key="FileType.RiskLevel">Risk Level</sys:String>
+    <sys:String x:Key="FileType.Priority">Priority</sys:String>
+    <sys:String x:Key="FileType.IncludeSubdir">Include Subdirectories</sys:String>
+    <sys:String x:Key="FileType.SaveRule">Save Rule</sys:String>
+    <sys:String x:Key="FileType.Category.Game">Games</sys:String>
+    <sys:String x:Key="FileType.Category.AppData">App Data</sys:String>
+    <sys:String x:Key="FileType.Category.Cache">Cache</sys:String>
+    <sys:String x:Key="FileType.Category.Temp">Temporary Files</sys:String>
+    <sys:String x:Key="FileType.Category.Log">Logs</sys:String>
+    <sys:String x:Key="FileType.Category.Backup">Backup Files</sys:String>
+    <sys:String x:Key="FileType.Category.System">System Files</sys:String>
+    <sys:String x:Key="FileType.Category.Config">Config Files</sys:String>
+    <sys:String x:Key="FileType.Category.Media">Media Files</sys:String>
+    <sys:String x:Key="FileType.Category.Document">Documents</sys:String>
+    <sys:String x:Key="FileType.Category.Other">Other</sys:String>
+    <sys:String x:Key="FileType.RiskLevel.Low">Low - Safe to delete</sys:String>
+    <sys:String x:Key="FileType.RiskLevel.Medium">Medium - Review recommended</sys:String>
+    <sys:String x:Key="FileType.RiskLevel.High">High - Delete with caution</sys:String>
+
+    <!-- Config Dialog -->
+    <sys:String x:Key="Config.Title">Plugin Configuration</sys:String>
+    <sys:String x:Key="Config.CleanOptions">Configure Clean Options</sys:String>
+    <sys:String x:Key="Config.Selected">Selected</sys:String>
+    <sys:String x:Key="Config.Items">items</sys:String>
+    <sys:String x:Key="Config.EstimatedClean">Estimated cleanup</sys:String>
+    <sys:String x:Key="Config.SelectAll">Select All</sys:String>
+    <sys:String x:Key="Config.UnselectAll">Deselect All</sys:String>
+    <sys:String x:Key="Config.ResetDefault">Reset Default</sys:String>
+    <sys:String x:Key="Config.ItemsSelected">items selected</sys:String>
+    <sys:String x:Key="Config.DeselectAll">Deselect All</sys:String>
+    <sys:String x:Key="Config.EffectNextScan">Configuration will take effect on next scan</sys:String>
+    <sys:String x:Key="Config.SaveConfig">Save Configuration</sys:String>
+    <sys:String x:Key="Config.RiskSafe">Safe</sys:String>
+    <sys:String x:Key="Config.RiskWarning">Warning</sys:String>
+    <sys:String x:Key="Config.RiskDanger">Danger</sys:String>
+
+    <!-- Recycle Bin Config Dialog -->
+    <sys:String x:Key="RecycleBin.ConfigTitle">Recycle Bin Configuration</sys:String>
+    <sys:String x:Key="RecycleBin.ConfigDesc">Configure recycle bin cleanup rules and filters</sys:String>
+    <sys:String x:Key="RecycleBin.DefaultBehavior">Default Behavior</sys:String>
+    <sys:String x:Key="RecycleBin.CleanAllByDefault">Clean all recycle bin files by default (when no filter enabled)</sys:String>
+    <sys:String x:Key="RecycleBin.FilterByType">Filter by File Type</sys:String>
+    <sys:String x:Key="RecycleBin.Selected">selected</sys:String>
+    <sys:String x:Key="RecycleBin.CustomExtensions">Custom Extensions</sys:String>
+    <sys:String x:Key="RecycleBin.ContainsFilter">Contains Filter</sys:String>
+    <sys:String x:Key="RecycleBin.ContainsDesc">Only clean files whose names contain the following characters</sys:String>
+    <sys:String x:Key="RecycleBin.SizeFilter">Filter by File Size</sys:String>
+    <sys:String x:Key="RecycleBin.MinSize">Min:</sys:String>
+    <sys:String x:Key="RecycleBin.MaxSize">Max:</sys:String>
+    <sys:String x:Key="RecycleBin.SizeUnit">KB (0 for no limit)</sys:String>
+    <sys:String x:Key="RecycleBin.TimeFilter">Filter by Deletion Time</sys:String>
+    <sys:String x:Key="RecycleBin.DeletedOver">Only clean files deleted over</sys:String>
+    <sys:String x:Key="RecycleBin.DaysAgo">days ago</sys:String>
+    <sys:String x:Key="RecycleBin.NoFilterTip">Tip: All recycle bin files will be cleaned when no filter is enabled</sys:String>
+
+    <!-- Plugin Trash -->
+    <sys:String x:Key="PluginTrash.Title">Plugin Recycle Bin</sys:String>
+    <sys:String x:Key="PluginTrash.DeletedAt">Deleted at:</sys:String>
+    <sys:String x:Key="PluginTrash.Source">Source:</sys:String>
+    <sys:String x:Key="PluginTrash.Restore">Restore</sys:String>
+    <sys:String x:Key="PluginTrash.Empty">Recycle bin is empty</sys:String>
+    <sys:String x:Key="PluginTrash.ClearAll">Empty Recycle Bin</sys:String>
+
+</ResourceDictionary>
